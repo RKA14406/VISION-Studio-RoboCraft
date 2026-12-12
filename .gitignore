@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.vite/
+
+.vision-local/
+.env
+.env.*
+!.env.example
+test-results-employee/

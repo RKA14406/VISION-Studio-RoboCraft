@@ -1,0 +1,36 @@
+.execution-tabs{
+  display:flex;
+  gap:.4rem;
+  position:sticky;
+  top:40px;
+  z-index:1;
+  padding:.55rem .9rem;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+.execution-tabs button[aria-pressed=true]{border-color:#c3d994;color:#dfedc7}
+.employee-panel{padding:.95rem;display:grid;gap:.8rem;font-size:.86rem}
+.employee-panel h2,.employee-panel h3,.employee-panel h4,.employee-panel p{margin:0}
+.employee-panel h3{font-size:.94rem}
+.employee-panel form,.employee-history,.execution-approval{display:grid;gap:.65rem}
+.employee-form form,.task-card>p,.task-card>ol,.task-card>ul,.task-card>section,.task-card>button{margin-top:.55rem}
+.employee-panel fieldset{border:1px solid #ffffff24;border-radius:.5rem;margin:0;padding:.45rem .65rem;min-width:0}
+.employee-panel legend{color:#cfddca;padding:0 .25rem}
+.employee-check{display:flex;align-items:center;gap:.45rem;min-height:1.7rem;color:#e2e9de}
+.employee-check input{accent-color:#c3d994}
+.employee-panel input:not([type=checkbox]),.employee-panel select,.employee-panel textarea{
+  box-sizing:border-box;width:100%;min-width:0;border:1px solid #ffffff30;border-radius:.4rem;
+  background:#242a27;color:#f0f4ec;padding:.48rem;font:inherit
+}
+.employee-panel :is(button,select,input,textarea,summary,a):focus-visible{outline:2px solid #d4efa4;outline-offset:2px}
+.employee-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.task-card summary{overflow-wrap:anywhere}
+.task-card summary small{display:block;color:#b7c7b9;font-weight:400;margin:.24rem 0 0 .7rem}
+.execution-approval{padding:.65rem;border:1px solid #ccb47780;border-radius:.5rem}
+.execution-approval dl{margin:0;display:grid;gap:.25rem}
+.execution-approval dl div{display:grid;grid-template-columns:1fr 2fr;gap:.4rem}
+.execution-approval dd{margin:0;overflow-wrap:anywhere}
+.execution-result{white-space:pre-wrap;overflow-wrap:anywhere}
+.execution-artifacts{padding-left:1.25rem}
+.execution-artifacts a{color:#e0f3b9}
+@media(max-width:380px){.employee-row{grid-template-columns:1fr}}

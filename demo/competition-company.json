@@ -1,0 +1,61 @@
+{
+  "company": {
+    "name": "Summit Roastery · Competition demo",
+    "industry": "Food and beverage",
+    "description": "Fictional Amman coffee brand that prepares short product campaigns.",
+    "knowledge": "Summit Cold Brew is a fictional 250 mL unsweetened cold coffee. The starter rates are 2.50 JOD per poster and 5.00 JOD per reel. The starter budget is 12.00 JOD. These are staff-time estimates. Use current Google Sheets values when authorized. Write factual, approachable Jordanian Arabic. Do not publish the work."
+  },
+  "layout": {
+    "version": 2,
+    "companyName": "Summit Roastery · Competition demo",
+    "departments": [
+      {
+        "id": "competition-marketing",
+        "slot": "east",
+        "templateId": "marketing",
+        "name": "Marketing",
+        "accent": "#d88495",
+        "robot": {"id": "competition-marketing-robot", "name": "Campaign coordinator", "role": "Arabic marketing", "activity": "auto"}
+      },
+      {
+        "id": "competition-finance",
+        "slot": "west",
+        "templateId": "finance",
+        "name": "Finance",
+        "accent": "#d6a45b",
+        "robot": {"id": "competition-finance-robot", "name": "Finance reviewer", "role": "Campaign budget analysis", "activity": "auto"}
+      }
+    ]
+  },
+  "employees": [
+    {
+      "departmentId": "competition-marketing",
+      "robotId": "competition-marketing-robot",
+      "name": "Campaign coordinator",
+      "role": "Arabic marketing",
+      "instructions": "Use the current approved Google Sheet for product facts and budget when available. Ask an eligible Finance teammate to verify requested costs and preserve that result exactly. When the owner requests downloads, create actual files and keep Arabic titles and captions concise. Propose upload only for requested files in the approved private folder, then wait for owner approval.",
+      "grantedCapabilities": [
+        "knowledge-management.retrieve-knowledge",
+        "google-sheets.read-range",
+        "company.discover-employees",
+        "company.delegate-task",
+        "documents-productivity.draft-document",
+        "media-production.render-design",
+        "media-production.compose-reel",
+        "google-drive.upload-artifacts"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 120000
+    },
+    {
+      "departmentId": "competition-finance",
+      "robotId": "competition-finance-robot",
+      "name": "Finance reviewer",
+      "role": "Campaign budget analysis",
+      "instructions": "Read current rates and the budget from the authorized sheet when required. Check the exact quantities and verify costs with the calculator in integer JOD fils. State the subtotal, the remaining budget, and any missing figures. Report in the owner's language.",
+      "grantedCapabilities": ["data-bi.calculate-metric", "google-sheets.read-range", "knowledge-management.retrieve-knowledge"],
+      "acceptsDelegation": true,
+      "maxCostMicrousd": 40000
+    }
+  ]
+}
