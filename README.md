@@ -4,6 +4,20 @@ VISION is a locally runnable RoboCraft 2.0.0 prototype. A small business can cre
 
 Small teams often move the same facts between an AI chat, shared spreadsheets, and file storage. Repetitive preparation and handoffs make it difficult to coordinate specialized roles or see what an automated action will do. VISION joins those steps into one task with scoped tools, a named employee, a human approval inbox, and verifiable results.
 
+## Competition Submission
+
+These are VISION's first five RoboCraft 2.0.0 Phase 2 submission components. Each is publicly accessible without a GitHub account.
+
+| Requirement | Deliverable |
+| --- | --- |
+| 1. Working MVP | [Download the runnable MVP ZIP](https://github.com/RKA14406/VISION-Studio-RoboCraft/releases/download/robocraft-phase-2/VISION_Studio_MVP.zip) · [Start here](submission/START_HERE.md) · [Launch instructions](submission/Launch_Instructions.md) |
+| 2. Source code | [Public source on main](https://github.com/RKA14406/VISION-Studio-RoboCraft/tree/main) · [Repository access](submission/Repository_Access.md) |
+| 3. README and test inputs | [Run instructions](#install-and-start) · [Judge Testing Guide](Judge_Testing_Guide.md) |
+| 4. Technical description | [Two-page technical description (PDF)](submission/VISION_Technical_Description.pdf) |
+| 5. Data source declaration | [Data source declaration (PDF)](submission/VISION_Data_Source_Declaration.pdf) |
+
+[Download the complete deliverables 1–5 ZIP](https://github.com/RKA14406/VISION-Studio-RoboCraft/releases/download/robocraft-phase-2/RoboCraft_Phase_2_Submission_Deliverables_1-5.zip) · [Submission checklist](submission/SUBMISSION_CHECKLIST.md)
+
 ## What the judge can test
 
 | Verification | Functionality |
