@@ -1,7 +1,7 @@
 import { Vector3 } from 'three'
 import type { RoomDefinition } from '../contracts/studio'
 
-export interface CameraInsets {right:number; bottom:number}
+export interface CameraInsets {right:number; bottom:number; top?:number}
 
 export function frameRooms(rooms:RoomDefinition[],width:number,height:number,theta:number,phi:number,focus:boolean,insets:CameraInsets={right:0,bottom:0}) {
   const direction=new Vector3().setFromSphericalCoords(1,phi,theta)
@@ -17,7 +17,7 @@ export function frameRooms(rooms:RoomDefinition[],width:number,height:number,the
     }
   }
   if(!focus && rooms.length===2 && rooms.some(r=>r.slot==='east')) minX-=1.12
-  const top=focus?30:50
+  const top=insets.top??(focus?30:50)
   const bottom=Math.max(52,Math.min(height*.70,insets.bottom))
   const side=width>850?40:20
   const availableWidth=Math.max(width*.38,width-insets.right-side*2)

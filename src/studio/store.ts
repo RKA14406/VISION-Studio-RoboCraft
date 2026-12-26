@@ -1,7 +1,7 @@
 import { create } from 'zustand'
-import type { CameraCommand, CompanyLayout, Connection, Department, Point3, Port, RobotIdentity, RoomId, SlotId, TemplateId } from '../contracts/studio'
+import type { CameraCommand, CompanyLayout, Connection, Department, Point3, Port, RobotIdentity, WorkforceMember, RoomId, SlotId, TemplateId } from '../contracts/studio'
 import { attachments, deriveRooms, edgePoint } from './attachments'
-import { defaultLayout, errorMessage, historyLimit, instantiateDepartment, layoutKey, loadLayout, parseLayout, recoveryKey, validateLayout } from './layout'
+import { defaultLayout, errorMessage, floorDocument, historyLimit, instantiateDepartment, layoutKey, loadLayout, parseLayout, recoveryKey, validateLayout } from './layout'
 import { departments as templates } from './templates'
 import { createShowcaseLayout, readShowcaseSession, setShowcaseSession } from './showcase'
 
@@ -48,6 +48,7 @@ interface StudioState {
   future: CompanyLayout[]
   selected: RoomId | null
   mode: StudioMode
+  selectionRevision:number
   selectedRobot: string | null
   followingRobot: string | null
   panelOpen: boolean
@@ -67,7 +68,8 @@ interface StudioState {
   toggleCleanView(): void
   openCompany(profile:{id:string;name:string}|null): void
   createOffice(templateId:TemplateId,name?:string): Department|null
-  placeEmployee(id:string,robot:RobotIdentity): boolean
+  workforce:readonly WorkforceMember[]|null
+  syncWorkforce(people:readonly WorkforceMember[]):void
   enterShowcase(): void
   leaveShowcase(): void
   toggleRunning(): void
@@ -118,7 +120,7 @@ export const useStudio = create<StudioState>((set, get) => {
       const storage = globalThis.localStorage
       if (storage) {
         if (damaged !== null) storage.setItem(activeLayoutKey===layoutKey?recoveryKey:activeLayoutKey+'.recovery', damaged)
-        storage.setItem(activeLayoutKey, JSON.stringify(layout))
+        storage.setItem(activeLayoutKey, JSON.stringify(get().workforce?floorDocument(layout):layout))
         damaged = null
       }
       return null
@@ -127,13 +129,21 @@ export const useStudio = create<StudioState>((set, get) => {
     }
   }
 
+  function robotRoom(id:string|null) {
+    const {layout,workforce}=get()
+    return workforce===null?layout.departments.find(room=>room.robot.id===id)?.id:
+      workforce.find(person=>person.robotId===id)?.departmentId
+  }
+
   function apply(layout: CompanyLayout, past: CompanyLayout[], future: CompanyLayout[], selected: RoomId | null) {
-    const { selectedRobot, followingRobot } = get()
+    const { selectedRobot, followingRobot,workforce } = get()
+    if(workforce?.some(e=>get().layout.departments.some(d=>d.id===e.departmentId)&&!layout.departments.some(d=>d.id===e.departmentId)))
+      return reject('Transfer or remove the assigned employees first.')
     const exists = selected === 'hub' || layout.departments.some(room => room.id === selected)
     set({
       layout, past, future, selected: exists ? selected : 'hub',
-      selectedRobot: layout.departments.some(room => room.robot.id === selectedRobot && room.id === selected) ? selectedRobot : null,
-      followingRobot: layout.departments.some(room => room.robot.id === followingRobot && room.id === selected) ? followingRobot : null,
+      selectedRobot: exists&&robotRoom(selectedRobot)===selected ? selectedRobot : null,
+      followingRobot: exists&&robotRoom(followingRobot)===selected ? followingRobot : null,
       ...closedPreview, notice: write(layout),
     })
     return true
@@ -176,9 +186,10 @@ export const useStudio = create<StudioState>((set, get) => {
     cleanView: false, showcase: Boolean(session),
     ...closedPreview, running: true, quality: loadQuality(), notice: session ? null : initial.notice,
     cameraRequest: { id: 0, command: 'reset' },
+    selectionRevision:0,workforce:null,
     selectRoom: id => {
       if (id === 'hub' || get().layout.departments.some(room => room.id === id)) {
-        set({ selected: id, selectedRobot: null, followingRobot: null, ...closedPreview, notice: null })
+        set({ selectionRevision:get().selectionRevision+1,selected: id, selectedRobot: null, followingRobot: null, ...closedPreview, notice: null })
       }
     },
     setMode: mode => {
@@ -190,17 +201,17 @@ export const useStudio = create<StudioState>((set, get) => {
     },
     selectRobot: (id, reveal = true) => {
       const state = get()
-      const room = state.layout.departments.find(item => item.robot.id === id)
+      const room = state.layout.departments.find(item => item.id === robotRoom(id))
       if (!room) return
       set({
-        selected: room.id, selectedRobot: id,
+        selectionRevision:state.selectionRevision+1, selected: room.id, selectedRobot: id,
         followingRobot: state.followingRobot === id ? id : null,
         ...closedPreview,
         ...(reveal && !state.cleanView ? { mode: 'observe' as const, panelOpen: true } : {}),
       })
     },
     followRobot: id => {
-      if (id && !get().layout.departments.some(room => room.robot.id === id)) return
+      if (id && !robotRoom(id)) return
       set({ followingRobot: id })
       if (id) get().camera('focusRobot')
     },
@@ -218,7 +229,7 @@ export const useStudio = create<StudioState>((set, get) => {
       damaged=saved.damaged
       personal=null
       setShowcaseSession(false)
-      set({layout:saved.layout,notice:saved.notice,past:[],future:[],showcase:false,selected:'hub',selectedRobot:null,
+      set({workforce:[],layout:saved.layout,notice:saved.notice,past:[],future:[],showcase:false,selected:'hub',selectedRobot:null,
         followingRobot:null,mode:'observe',cleanView:false,...closedPreview})
       transitionWorkspace()
     },
@@ -231,13 +242,16 @@ export const useStudio = create<StudioState>((set, get) => {
       if(name)room.name=name
       return commit({...layout,departments:[...layout.departments,room]},room.id)?room:null
     },
-    placeEmployee: (id,robot) => {
-      const {layout}=get()
-      const target=layout.departments.find(room=>room.id===id)
-      if(!target)return reject('Choose an existing office.')
-      const rooms=layout.departments.map(room=>room.id===id?{...room,robot}:
-        room.robot.id===robot.id?{...room,robot:target.robot}:room)
-      return commit({...layout,departments:rooms},id)
+    syncWorkforce: people => {
+      const state=get()
+      if(state.showcase)return
+      // Never copy model settings, capability grants or other profile fields into a floor plan.
+      const workforce=people.map(({employeeId,robotId,departmentId,name})=>({employeeId,robotId,departmentId,name}))
+      if(JSON.stringify(workforce)===JSON.stringify(state.workforce))return
+      const current=workforce.find(person=>person.robotId===state.selectedRobot)
+      const room=state.layout.departments.find(d=>d.id===current?.departmentId)
+      set({workforce,selected:room?.id??state.selected,selectedRobot:room?state.selectedRobot:null,
+        followingRobot:room&&state.followingRobot===state.selectedRobot?state.followingRobot:null})
     },
     enterShowcase: () => {
       const state = get()
@@ -245,7 +259,7 @@ export const useStudio = create<StudioState>((set, get) => {
       personal = { layout: state.layout, past: state.past, future: state.future, selected: state.selected, notice: state.notice }
       const layout = createShowcaseLayout()
       const saved = setShowcaseSession(true, layout)
-      set({ layout, past: [], future: [], selected: 'hub', selectedRobot: null, followingRobot: null, mode: 'operations',
+      set({ workforce:null, layout, past: [], future: [], selected: 'hub', selectedRobot: null, followingRobot: null, mode: 'operations',
         panelOpen: true, cleanView: false, showcase: true, ...closedPreview,
         notice: saved ? null : 'The showcase is available until this page is closed.' })
       transitionWorkspace()
@@ -322,7 +336,7 @@ export const useStudio = create<StudioState>((set, get) => {
       return next ? apply(next, [...past, layout], future.slice(0, -1), selected) : false
     },
     resetCompany: () => commit(companyDefault, activeLayoutKey===layoutKey?'engineering':'hub', true),
-    exportLayout: () => JSON.stringify(get().layout, null, 2),
+    exportLayout: () => JSON.stringify(get().workforce?floorDocument(get().layout):get().layout, null, 2),
     importLayout: raw => {
       try { return commit(parseLayout(raw), 'hub', true) }
       catch (error) { return reject(errorMessage(error)) }

@@ -18,6 +18,8 @@ export class ExecutionStorage {
       CREATE TABLE IF NOT EXISTS workspaces (id TEXT PRIMARY KEY, owner TEXT NOT NULL, body TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS workspaces_owner ON workspaces(owner);
       CREATE TABLE IF NOT EXISTS employees (company TEXT, id TEXT, robot TEXT, body TEXT, PRIMARY KEY(company,id), UNIQUE(company,robot));
+      CREATE TABLE IF NOT EXISTS former_employees (company TEXT NOT NULL, id TEXT NOT NULL, robot TEXT NOT NULL, name TEXT NOT NULL,
+        PRIMARY KEY(company,id), UNIQUE(company,robot));
       CREATE TABLE IF NOT EXISTS tasks (company TEXT, id TEXT, request TEXT, fingerprint TEXT, updated TEXT, body TEXT, PRIMARY KEY(company,id), UNIQUE(company,request));
       CREATE TABLE IF NOT EXISTS artifacts (company TEXT, id TEXT, data BLOB, body TEXT, PRIMARY KEY(company,id));
       CREATE TABLE IF NOT EXISTS cursors (company TEXT PRIMARY KEY, value INTEGER NOT NULL);
@@ -67,11 +69,29 @@ export class ExecutionStorage {
     return this.parse<Employee>(this.db.prepare('SELECT body FROM employees WHERE company=? AND id=?').get(company,id))
   }
   employees(company:string) {
-    return this.db.prepare('SELECT body FROM employees WHERE company=? ORDER BY id').all(company).map(row=>this.parse<Employee>(row)!)
+    return this.db.prepare('SELECT body FROM employees WHERE company=? ORDER BY rowid').all(company).map(row=>this.parse<Employee>(row)!)
   }
   saveEmployee(company:string,value:Employee) {
-    this.db.prepare(`INSERT INTO employees VALUES (?,?,?,?) ON CONFLICT(company,robot) DO UPDATE SET body=excluded.body`)
+    this.db.prepare(`INSERT INTO employees VALUES (?,?,?,?)
+      ON CONFLICT(company,id) DO UPDATE SET body=excluded.body WHERE robot=excluded.robot`)
       .run(company,value.employeeId,value.robotId,JSON.stringify(value))
+  }
+  formerEmployees(company:string) {
+    return this.db.prepare('SELECT id AS employeeId,name,robot AS robotId FROM former_employees WHERE company=?').all(company) as {employeeId:string;name:string;robotId:string}[]
+  }
+  retiredRobot(company:string,robot:string) {
+    return !!this.db.prepare('SELECT 1 FROM former_employees WHERE company=? AND robot=?').get(company,robot)
+  }
+  awaitingReply(company:string,id:string) {
+    return !!this.db.prepare(`SELECT 1 FROM tasks WHERE company=? AND json_extract(body,'$.employeeId')=?
+      AND json_extract(body,'$.status')='needs-information' AND json_extract(body,'$.clarification.question') IS NOT NULL
+      AND json_extract(body,'$.clarification.answer') IS NULL AND json_extract(body,'$.parentTaskId') IS NULL`).get(company,id)
+  }
+  retireEmployee(company:string,id:string) {
+    // Keep only the audit identity. Credentials, grants and budgets leave the live roster.
+    this.db.prepare(`INSERT INTO former_employees SELECT company,id,robot,json_extract(body,'$.name')
+      FROM employees WHERE company=? AND id=?`).run(company,id)
+    this.db.prepare('DELETE FROM employees WHERE company=? AND id=?').run(company,id)
   }
   task(company:string,id:string) {
     return this.parse<Task>(this.db.prepare('SELECT body FROM tasks WHERE company=? AND id=?').get(company,id))

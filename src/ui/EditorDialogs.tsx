@@ -23,6 +23,7 @@ function Modal({ title, close, children }: { title:string; close:()=>void; child
 
 export function DepartmentEditor({ department }: { department:Department }) {
   const [editor,setEditor] = useState<'edit'|'remove'|null>(null)
+  const people=useStudio(s=>s.workforce)
   const update = useStudio(s => s.updateDepartment)
   const remove = useStudio(s => s.removeRoom)
   const notice = useStudio(s => s.notice)
@@ -34,25 +35,25 @@ export function DepartmentEditor({ department }: { department:Department }) {
       event.preventDefault()
       const fields = new FormData(event.currentTarget)
       const value = (key:string) => String(fields.get(key) ?? '').trim()
-      const accepted = update(department.id,{name:value('name'),accent:value('accent'),robot:{name:value('robot'),role:value('role'),activity:value('activity') as RobotIdentity['activity']}})
+      const accepted = update(department.id,{name:value('name'),accent:value('accent'),robot:people?undefined:{name:value('robot'),role:value('role'),activity:value('activity') as RobotIdentity['activity']}})
       if (accepted) close()
       else setError(true)
     }}>
       <label className="field-label">Room name<input name="name" defaultValue={department.name} required/></label>
       <label className="field-label">Accent color<input type="color" name="accent" defaultValue={department.accent}/></label>
-      <fieldset className="robot-fields"><legend className="instrument-label">Assigned robot</legend>
+      {!people&&<fieldset className="robot-fields"><legend className="instrument-label">Assigned robot</legend>
         <label className="field-label">Robot name<input name="robot" defaultValue={department.robot.name} required/></label>
         <label className="field-label">Robot role<input name="role" defaultValue={department.robot.role} required/></label>
         <label className="field-label">Simulated activity<select name="activity" defaultValue={department.robot.activity}>
           <option value="auto">Automatic</option><option value="typing">Typing</option><option value="reviewing">Reviewing</option><option value="thinking">Thinking</option>
         </select></label>
-      </fieldset>
+      </fieldset>}
       {error && notice && <p className="form-feedback" role="alert">{notice}</p>}
       <button className="primary-action" type="submit">Save changes</button>
-      <button type="button" className="text-action destructive" onClick={() => setEditor('remove')}>Remove room</button>
+      <button type="button" className="text-action destructive" disabled={people?.some(p=>p.departmentId===department.id)} onClick={() => setEditor('remove')}>Remove room</button>
     </form></Modal>}
     {editor === 'remove' && <Modal title="Remove room?" close={close}>
-      <p className="dialog-copy">Remove {department.name} and its robot, {department.robot.name}, from the floor plan?</p>
+      <p className="dialog-copy">Remove {department.name} {!people&&'and its robot, '+department.robot.name+','} from the floor plan?</p>
       <div className="dialog-choices"><button className="secondary-action" onClick={() => setEditor('edit')}>Keep room</button><button className="danger-action" onClick={() => {if (remove(department.id)) close()}}>Confirm removal</button></div>
     </Modal>}
   </>

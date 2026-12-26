@@ -1,8 +1,18 @@
 # VISION · Virtual Company
 
+**AI execution qualification** · [Current qualification status and safeguards](docs/AI_QUALIFICATION.md) · [Record the Atlas AI mission or use the labeled Juniper offline backup](docs/RECORDING_PHASE_6.md). Host configuration alone cannot verify live inference.
+
+**Phase 5+6 release** · Start with the [recording runbook](docs/RECORDING_PHASE_6.md) and [current verification report](docs/RELEASE_PHASE_6.md). This version has 23 executable operations across 72 role templates. The live read uses the owner-approved public GitHub operation. Prior provider and test results below describe earlier builds.
+
 VISION is a locally runnable RoboCraft 2.0.0 prototype. A small business can create a virtual company, hire configurable AI employees, give them an objective, and review an exact action before it changes an external system. Employees share work through VISION and show their activity in an interactive 3D office.
 
 Small teams often move the same facts between an AI chat, shared spreadsheets, and file storage. Repetitive preparation and handoffs make it difficult to coordinate specialized roles or see what an automated action will do. VISION joins those steps into one task with scoped tools, a named employee, a human approval inbox, and verifiable results.
+
+For the new Arabic store launch workflow, see the [Client projects launch and judge walkthrough](docs/CLIENT_PROJECTS.md). It uses local inference and a private SMTP inbox.
+
+For the current employee identity, hiring, transfer, removal, 3D capacity and verification details, see [Shared departments](docs/DYNAMIC_WORKFORCE.md).
+
+See the [final-phase release report and local launch](docs/FINAL_PHASE.md) and [recording and judge rehearsal](docs/RECORDING.md). The provider-backed results below are historical. Current local, public GitHub and controlled provider evidence are separated in the Phase 5+6 report.
 
 ## Competition Submission
 
@@ -18,7 +28,7 @@ These are VISION's first five RoboCraft 2.0.0 Phase 2 submission components. Eac
 
 [Download the complete deliverables 1–5 ZIP](https://github.com/RKA14406/VISION-Studio-RoboCraft/releases/download/robocraft-phase-2/RoboCraft_Phase_2_Submission_Deliverables_1-5.zip) · [Submission checklist](submission/SUBMISSION_CHECKLIST.md)
 
-## What the judge can test
+## Earlier provider qualifications
 
 | Verification | Functionality |
 | --- | --- |

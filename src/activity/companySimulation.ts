@@ -85,6 +85,8 @@ export function createCompanySimulation(initial:CompanyLayout,seed=2048) {
   let run:Run|null=null
   let dirty=true
   let snapshot:SimulationSnapshot
+  type Occupant={robotId:string;name:string;departmentId:string;position:Point3;location:string}
+  let seats=new Map<string,Occupant>()
 
   const desk=(a:Actor)=>a.config.id+':desk'
   const add=(config:Department)=>{
@@ -141,6 +143,13 @@ export function createCompanySimulation(initial:CompanyLayout,seed=2048) {
         running,
       }
     })
+    for(const person of seats.values()){
+      const overlay=execution.get(person.robotId)
+      const activity=overlay?.activity??'idle'
+      agents.push({id:person.robotId,departmentId:person.departmentId,name:person.name,role:'',activity,activitySince:0,
+        animation:animations[activity],task:overlay?.task??null,executionMode:overlay?.mode,executionSince:overlay?.since,
+        dependencies:[],location:person.location,destination:null,partner:null,partnerId:null,label:activityNames[activity],running})
+    }
     snapshot={agents,events,demo,running,speed}
     listeners.forEach(listener=>listener())
   }
@@ -450,6 +459,10 @@ export function createCompanySimulation(initial:CompanyLayout,seed=2048) {
   publish()
   return {
     advance,setLayout,startDemo,
+    setStations(people:Occupant[]){
+      seats=new Map(people.map(person=>[person.robotId,person]))
+      dirty=true;publish()
+    },
     executionActivity:(id:string)=>execution.get(id),
     setExecutionActivity(value:Map<string,ExecutionOverlay>){
       if(value.size===execution.size&&[...value].every(([id,item])=>{
@@ -484,6 +497,9 @@ export function createCompanySimulation(initial:CompanyLayout,seed=2048) {
       run=null;say(approved?'completed':'blocked',demo.message);publish()
     },
     motion(id:string):AgentMotion|undefined {
+      const person=seats.get(id)
+      if(person)return {position:person.position,yaw:0,seated:true,seatOffset:0,stride:0,exchange:0,speed:0,
+        animation:animations[execution.get(id)?.activity??'idle']}
       const a=actors.get(id)
       if(!a)return
       const position=point(a)

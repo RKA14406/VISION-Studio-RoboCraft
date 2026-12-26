@@ -75,7 +75,11 @@ export function LightDetails({room}:{room:RoomDefinition}) {
         if(wallSpans(room,'north',x-.10,x+.10).some(([a,b])=>b-a>.19)) lights.push([x,1.56,wallZ+.16,.71,1.7,'#d88c46',true])
       }
     } else {
-      contacts.push([0,.003,.95,3.0,1.24,'#37251a'],[0,.004,.18,1.1,1.2,'#30261d'],[1.92,.005,-1.87,1.08,1.01,'#212a37'])
+      if(room.stations){
+        for(const {seat,workstation} of room.stations) {
+          contacts.push([workstation[0],.003,workstation[2],2.25,1.26,'#37251a'],[seat[0],.004,seat[2],1.1,1.2,'#30261d'])
+        }
+      }else contacts.push([0,.003,.95,3.0,1.24,'#37251a'],[0,.004,.18,1.1,1.2,'#30261d'],[1.92,.005,-1.87,1.08,1.01,'#212a37'])
       const {left,split,screenY,screenHeight,wallHeight}=wallFixtures(room)
       lights.push([split?left:0,wallHeight-.17,wallZ+.115,split?1.55:width-.42,.48,room.accent,true])
       lights.push([split?left:-.23,screenY+screenHeight/2+.16,wallZ+.215,split?1.55:3.5,.39,room.accent,true])

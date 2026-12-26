@@ -22,11 +22,11 @@ const outline=new RingGeometry(.52,.558,40)
 const picked=new MeshBasicMaterial({color:'#d8f89d',transparent:true,opacity:.94,depthWrite:false})
 const hovered=new MeshBasicMaterial({color:'#e7e9da',transparent:true,opacity:.6,depthWrite:false})
 
-export function MovingRobot({registry,id,accent,position}:{registry:CompanySimulation;id:string;accent:string;position:Point3}){
+export function MovingRobot({registry,id,accent,position,seated=false}:{seated?:boolean;registry:CompanySimulation;id:string;accent:string;position:Point3}){
   const root=useRef<Group>(null)
   const [hover,setHover]=useState(false)
   const selected=useStudio(s=>s.selectedRobot===id)
-  const interactive=useStudio(s=>s.mode!=='build')
+  const interactive=useStudio(s=>seated||s.mode!=='build')
   const clean=useStudio(s=>s.cleanView)
   const canvas=useThree(s=>s.gl.domElement)
   useEffect(()=>{
@@ -36,6 +36,7 @@ export function MovingRobot({registry,id,accent,position}:{registry:CompanySimul
   },[canvas,hover,interactive])
   const reader=useMemo(()=>()=>readActivity(registry,id),[registry,id])
   useFrame((_,dt)=>{
+    if(seated)return
     const group=root.current
     const state=registry.motion(id)
     if(!group||!state)return
@@ -51,6 +52,10 @@ export function MovingRobot({registry,id,accent,position}:{registry:CompanySimul
     </mesh>
     {!clean && (selected||hover&&interactive) && <mesh position-y={.069} rotation-x={-Math.PI/2}
       raycast={()=>{}} geometry={outline} material={selected?picked:hovered} dispose={null}/>}
+    {seated&&selected&&<mesh position-y={1.96} rotation-z={Math.PI} raycast={()=>{}}>
+      <coneGeometry args={[.13,.18,4]}/>
+      <meshBasicMaterial color="#c7f77a" toneMapped={false}/>
+    </mesh>}
     <Robot readActivity={reader} accent={accent}/>
   </group>
 }

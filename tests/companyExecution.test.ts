@@ -327,6 +327,45 @@ describe('Google Workspace controlled transport',()=>{
     expect(fetcher).toHaveBeenCalledTimes(3)
   })
 
+  it('rejects the exact Drive action at its expiry boundary and finalizes without dispatch',async()=>{
+    const fetcher=vi.fn<typeof fetch>()
+    const turn=vi.fn<ModelAdapter['turn']>()
+    const {service,store}=fixture(turn,fetcher)
+    const user=service.saveEmployee('company-a',profile('Producer',[report,drive],{
+      connectedAccountRefs:[googleConfiguration.connection.id],
+    }))
+    turn.mockResolvedValueOnce(propose(report,{title:'Dispatch',body:'Synthetic expiry check.'}))
+      .mockImplementationOnce(async input=>{
+        const artifactIds=JSON.parse((input.at(-1) as {output:string}).output).receipt.artifactRefs
+        return propose(drive,{artifactIds})
+      })
+
+    // Control only the approval timeout. The execution deadline and database are real.
+    const expiry=new AbortController()
+    const timeout=AbortSignal.timeout.bind(AbortSignal)
+    const timer=vi.spyOn(AbortSignal,'timeout').mockImplementation(ms=>ms===60_000?expiry.signal:timeout(ms))
+    const now=vi.spyOn(Date,'now')
+    try {
+      const {taskId}=submit(service,user.employeeId)
+      const {approval}=await when(store,taskId,'approval')
+      expect(timer).toHaveBeenCalledWith(60_000)
+      now.mockReturnValueOnce(approval!.expiresAt)
+      expect(()=>service.decide('company-a',taskId,approval!.digest,true)).toThrow(/no longer valid/)
+      expiry.abort(new DOMException('Expired','TimeoutError'))
+      const done=await when(store,taskId,'blocked')
+      expect(done.error).toContain('expired')
+      expect(done.approval).toBeNull()
+      expect(done.decisions).toHaveLength(0)
+      expect(done.artifacts).toHaveLength(1)
+      expect(done.receipts.map(item=>item.operationId)).toEqual([report])
+      expect(done.remoteFiles).toBeUndefined()
+      expect(fetcher).not.toHaveBeenCalled()
+    } finally {
+      timer.mockRestore()
+      now.mockRestore()
+    }
+  })
+
   it.each(['denied','cancelled','revoked','approved'])('enforces a Drive upload decision: %s',async decision=>{
     const fetcher=vi.fn<typeof fetch>()
     const turn=vi.fn<ModelAdapter['turn']>()

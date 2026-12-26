@@ -1,6 +1,8 @@
 import type { AgentActivity } from './simulation'
 
+import {businessCatalog,type BusinessArgs} from './business.ts'
 export const capabilityCatalog = {
+  ...businessCatalog,
   'knowledge-management.retrieve-knowledge': {label:'Search company knowledge',tool:'search_knowledge'},
   'data-bi.calculate-metric': {label:'Calculate campaign cost',tool:'calculate_cost'},
   'documents-productivity.draft-document': {label:'Create report',tool:'create_report'},
@@ -13,6 +15,7 @@ export const capabilityCatalog = {
 } as const
 export type CapabilityId = keyof typeof capabilityCatalog
 export const runtimeNames = {
+  'ollama-local':'Ollama · local projects',
   'openai-responses':'OpenAI Responses',
   'groq-chat-completions':'Groq Chat Completions',
 } as const
@@ -30,7 +33,14 @@ export const skillCatalog = [
 ] as const
 export const integrationCatalog = ['Google Drive','Composio','Nango','WhatsApp Business','Instagram','Facebook','Canva','GitHub'] as const
 
+export type OperatingMode='human-led'|'assisted'|'bounded'
+export function permittedInMode(mode:OperatingMode|undefined,id:CapabilityId){
+  if(mode==='human-led')return id!=='company.delegate-task'&&id!=='google-drive.upload-artifacts'
+  if(mode==='bounded')return !id.startsWith('google-')&&id!=='github.inspect-public'
+  return true
+}
 export interface EmployeeInput {
+  operatingMode?:OperatingMode
   departmentId:string
   robotId:string
   name:string
@@ -76,9 +86,14 @@ export interface ModelReceipt {
   requestId:string;inputTokens:number;outputTokens:number;estimatedMicrousd:number;elapsedMs:number
   quota?:{requestsPerDay:number;tokensPerMinute:number}
 }
-export type ToolArgs = {query:string}|{unitCostMinor:number;quantity:number;fixedCostMinor:number}|{title:string;body:string}|{title:string;caption:string;endCaption:string}|
+export type ToolArgs = BusinessArgs|{query:string}|{unitCostMinor:number;quantity:number;fixedCostMinor:number}|{title:string;body:string}|{title:string;caption:string;endCaption:string}|
   {scope:'company'}|{employeeId:string;objective:string}|{artifactIds:string[]}
-export const outputKinds = ['report','poster','reel','drive-upload','sheets-read','calculation'] as const
+export const businessOutputs={
+  pdf:'documents.pdf',invoice:'documents.invoice',chart:'data.chart','csv-import':'data.import-csv','csv-export':'data.export-csv',
+  analysis:'data.analyze',variance:'finance.variance',margin:'finance.margin',evidence:'research.extract',
+  calendar:'marketing.calendar',schedule:'operations.schedule',types:'engineering.types',triage:'customer.triage','github-read':'github.inspect-public',
+} as const satisfies Record<string,CapabilityId>
+export const outputKinds = ['report','poster','reel','drive-upload','sheets-read','calculation','knowledge',...Object.keys(businessOutputs) as (keyof typeof businessOutputs)[]] as const
 export type OutputKind = typeof outputKinds[number]
 export type TaskInput = {employeeId:string;requestId:string;mode:'model';prompt:string;expectedOutputs?:OutputKind[]} |
   {employeeId:string;requestId:string;mode:'local-tool';operationId:CapabilityId;args:ToolArgs}
@@ -91,7 +106,16 @@ export interface RemoteFile {
   id:string;name:string;mimeType:string;sizeBytes:number;digest:string;privateLink?:string
 }
 export interface PendingApproval {digest:string;operationId:CapabilityId;args:ToolArgs;expiresAt:number;upload?:UploadApproval}
+export interface PlanInput {objective:string;source:string;strategy?:'model'}
+export interface MissionPlan extends PlanInput {
+  digest:string
+  leadId:string
+  modelRoute?:{model:string;limit:number;tools:CapabilityId[]}
+  steps:{employeeId:string;operationId:CapabilityId;approval:boolean}[]
+}
 export interface Task {
+  plan?:MissionPlan
+  project?:import('./project').Project
   taskId:string;companyId:string;employeeId:string;robotId:string;mode:ExecutionMode;label:string
   status:TaskStatus;createdAt:string;updatedAt:string;events:ExecutionEvent[];artifacts:Artifact[]
   usage:Usage;receipts:{operationId:CapabilityId;elapsedMs:number;artifactRefs:string[];result:string;args?:ToolArgs}[]
@@ -113,7 +137,7 @@ export interface GoogleConnection {
 }
 export interface CompanyProfile {id:string;name:string;industry:string;description:string;knowledge:string}
 export type CompanyInput=Omit<CompanyProfile,'id'>
-export interface ExecutionSnapshot {availability:Availability;employees:Employee[];tasks:Task[];companyId?:string;google?:GoogleConnection;
+export interface ExecutionSnapshot {formerEmployees?:{employeeId:string;name:string;robotId:string}[];projectsEnabled?:boolean;projectModel?:string;availability:Availability;employees:Employee[];tasks:Task[];companyId?:string;google?:GoogleConnection;
   homeCompanyId?:string;companies?:Pick<CompanyProfile,'id'|'name'>[];company?:CompanyProfile;usageTotal?:Usage;spendingLimitMicrousd?:number}
 export interface ConnectionRef {companyId:string;id:string;provider:typeof integrationCatalog[number];revision:number;revoked:boolean}
 export interface ConnectedAdapter {

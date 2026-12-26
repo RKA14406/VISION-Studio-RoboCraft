@@ -10,7 +10,7 @@ export function ExecutionBridge({registry,poll=true}:{registry:CompanySimulation
   const showcase=useStudio(state=>state.showcase)
   useExecutionPolling(poll&&!showcase)
   useEffect(()=>{
-    if(poll&&!showcase&&import.meta.env.MODE==='employee')void refreshExecution()
+    if(poll&&!showcase&&(import.meta.env.MODE==='employee'||new URLSearchParams(location.search).has('classic')))void refreshExecution()
   },[poll,showcase])
   useEffect(()=>{
     const project=()=>{

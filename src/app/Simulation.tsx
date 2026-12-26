@@ -2,6 +2,7 @@ import { createContext,useContext,useEffect,useLayoutEffect,useRef,useState,useS
 import type { ReactNode } from 'react'
 import { createCompanySimulation } from '../activity/companySimulation'
 import type { ActivityFrame } from '../contracts/studio'
+import {deriveFloor} from '../studio/workforce'
 import { useStudio } from '../studio/store'
 
 export type CompanySimulation=ReturnType<typeof createCompanySimulation>
@@ -11,12 +12,16 @@ const activityKind = {work:'typing',think:'thinking',idle:'reviewing',walk:'revi
 export function Simulation({registry,running,children}:{registry:CompanySimulation;running:boolean;children:ReactNode}) {
   const layout=useStudio(s=>s.layout)
   const showcase=useStudio(s=>s.showcase)
+  const personnel=useStudio(s=>s.workforce)
   const previousShowcase=useRef(showcase)
   useLayoutEffect(()=>{
-    registry.setLayout(layout)
+    registry.setLayout(personnel?{...layout,departments:[]}:layout)
+    registry.setStations(personnel?deriveFloor(layout,personnel).flatMap(room=>(room.stations??[]).map(person=>({
+      ...person,location:room.name,position:[room.center[0]+person.seat[0],0,room.center[2]+person.seat[2]] as [number,number,number]
+    }))):[])
     if(previousShowcase.current!==showcase)registry.reset()
     previousShowcase.current=showcase
-  },[registry,layout,showcase])
+  },[registry,layout,showcase,personnel])
   useEffect(()=>{
     registry.setRunning(running)
     if(!running)return
@@ -67,6 +72,9 @@ export function readActivity(registry:CompanySimulation,id?:string):ActivityFram
   }
 }
 export function useSimulationRegistry(){
-  const [registry]=useState(()=>createCompanySimulation(useStudio.getState().layout))
+  const [registry]=useState(()=>{
+    const {layout,workforce}=useStudio.getState()
+    return createCompanySimulation(workforce?{...layout,departments:[]}:layout)
+  })
   return registry
 }

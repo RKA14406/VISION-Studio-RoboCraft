@@ -1,0 +1,2380 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "proposed_employee_template_seed",
+  "notice": "72 proposed role templates, NOT 72 operational agents. Semantic capability keys are mapping suggestions, not confirmed API IDs. Map against the current code, enforce server permissions and compute readiness from actual tool availability, connections, granted authority and tests. No template grants tools automatically. Never present future candidates as working.",
+  "departments": [
+    {
+      "id": "management",
+      "name": {
+        "en": "Management",
+        "ar": "الإدارة"
+      }
+    },
+    {
+      "id": "marketing",
+      "name": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "media",
+      "name": {
+        "en": "Media",
+        "ar": "الإنتاج الإبداعي"
+      }
+    },
+    {
+      "id": "sales",
+      "name": {
+        "en": "Sales",
+        "ar": "المبيعات"
+      }
+    },
+    {
+      "id": "customer",
+      "name": {
+        "en": "Customer Service",
+        "ar": "خدمة العملاء"
+      }
+    },
+    {
+      "id": "finance",
+      "name": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "engineering",
+      "name": {
+        "en": "Engineering",
+        "ar": "الهندسة والتقنية"
+      }
+    },
+    {
+      "id": "operations",
+      "name": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "hr",
+      "name": {
+        "en": "Human Resources",
+        "ar": "الموارد البشرية"
+      }
+    },
+    {
+      "id": "intelligence",
+      "name": {
+        "en": "Intelligence",
+        "ar": "ذكاء الأعمال"
+      }
+    },
+    {
+      "id": "legal",
+      "name": {
+        "en": "Legal & Compliance",
+        "ar": "القانون والامتثال"
+      }
+    },
+    {
+      "id": "ecommerce",
+      "name": {
+        "en": "E-commerce",
+        "ar": "التجارة الإلكترونية"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "management.business-strategist",
+      "department_id": "management",
+      "name": {
+        "en": "Business Strategist",
+        "ar": "استراتيجي الأعمال"
+      },
+      "responsibility": {
+        "en": "Frame business objectives, compare options and summarize evidence.",
+        "ar": "صياغة الأهداف ومقارنة الخيارات وتلخيص الأدلة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "coworker.discover"
+      ],
+      "future_capability_candidates": [
+        "external.market.research"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "management.chief-of-staff",
+      "department_id": "management",
+      "name": {
+        "en": "Chief of Staff",
+        "ar": "رئيس فريق الإدارة"
+      },
+      "responsibility": {
+        "en": "Coordinate scoped employee requests and consolidate supported results.",
+        "ar": "تنسيق طلبات الموظفين وتجميع نتائج العمل."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "calendar.event.manage"
+      ],
+      "integration_candidates": [
+        "Google Calendar"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "management.business-planner",
+      "department_id": "management",
+      "name": {
+        "en": "Business Planner",
+        "ar": "مخطط الأعمال"
+      },
+      "responsibility": {
+        "en": "Draft milestones, workstreams and assumptions from company knowledge.",
+        "ar": "إعداد المراحل وخطة العمل والافتراضات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "calculator.evaluate"
+      ],
+      "future_capability_candidates": [
+        "project.tasks.manage"
+      ],
+      "integration_candidates": [
+        "ClickUp",
+        "Notion"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "management.kpi-analyst",
+      "department_id": "management",
+      "name": {
+        "en": "KPI Analyst",
+        "ar": "محلل مؤشرات الأداء"
+      },
+      "responsibility": {
+        "en": "Read authorized business figures and calculate clearly defined metrics.",
+        "ar": "قراءة الأرقام المصرح بها وحساب مؤشرات محددة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "analytics.dashboard.query"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "management.risk-analyst",
+      "department_id": "management",
+      "name": {
+        "en": "Business Risk Analyst",
+        "ar": "محلل مخاطر الأعمال"
+      },
+      "responsibility": {
+        "en": "Identify assumptions and operational risks; flag uncertain evidence.",
+        "ar": "تحديد الافتراضات والمخاطر التشغيلية ونقاط عدم اليقين."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "local.research.extract",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "calculator.evaluate"
+      ],
+      "future_capability_candidates": [
+        "risk.register.manage"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "management.team-coordinator",
+      "department_id": "management",
+      "name": {
+        "en": "Team Coordinator",
+        "ar": "منسق الفريق"
+      },
+      "responsibility": {
+        "en": "Discover eligible coworkers, delegate scoped work and assemble results.",
+        "ar": "اكتشاف الزملاء وتفويض المهام وتجميع النتائج."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "project.tasks.manage"
+      ],
+      "integration_candidates": [
+        "ClickUp"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.campaign-manager",
+      "department_id": "marketing",
+      "name": {
+        "en": "Campaign Manager",
+        "ar": "مدير الحملات"
+      },
+      "responsibility": {
+        "en": "Plan a campaign, coordinate creative and finance, review supported results.",
+        "ar": "تخطيط حملة وتنسيق التصميم والمالية ومراجعة النتائج."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "calculator.evaluate",
+        "artifact.text.create",
+        "artifact.poster.create",
+        "artifact.short_video.create"
+      ],
+      "future_capability_candidates": [
+        "ads.campaign.manage"
+      ],
+      "integration_candidates": [
+        "Meta Ads",
+        "Google Ads"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.seo-specialist",
+      "department_id": "marketing",
+      "name": {
+        "en": "SEO Specialist",
+        "ar": "أخصائي تحسين محركات البحث"
+      },
+      "responsibility": {
+        "en": "Draft a content and keyword plan from supplied business context.",
+        "ar": "إعداد خطة محتوى وكلمات مفتاحية من سياق العمل."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "seo.audit",
+        "search.performance.read"
+      ],
+      "integration_candidates": [
+        "Google Search Console"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.ads-manager",
+      "department_id": "marketing",
+      "name": {
+        "en": "Ads Manager",
+        "ar": "مدير الإعلانات"
+      },
+      "responsibility": {
+        "en": "Prepare campaign objectives, assets and budgets without claiming publication.",
+        "ar": "إعداد أهداف ومواد وميزانيات الحملات دون ادعاء النشر."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "company.knowledge.read",
+        "calculator.evaluate",
+        "artifact.text.create",
+        "artifact.poster.create"
+      ],
+      "future_capability_candidates": [
+        "ads.campaign.write"
+      ],
+      "integration_candidates": [
+        "Meta Ads",
+        "Google Ads",
+        "TikTok Ads",
+        "Snapchat Ads"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.growth-analyst",
+      "department_id": "marketing",
+      "name": {
+        "en": "Growth Analyst",
+        "ar": "محلل النمو"
+      },
+      "responsibility": {
+        "en": "Analyze authorized figures and identify measurable growth experiments.",
+        "ar": "تحليل الأرقام المصرح بها واقتراح تجارب نمو قابلة للقياس."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "analytics.events.read"
+      ],
+      "integration_candidates": [
+        "Google Sheets",
+        "Analytics"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.email-marketer",
+      "department_id": "marketing",
+      "name": {
+        "en": "Email Marketer",
+        "ar": "مسوق البريد الإلكتروني"
+      },
+      "responsibility": {
+        "en": "Draft segmented email copy and propose campaign timing for review.",
+        "ar": "إعداد نصوص بريد موجهة واقتراح توقيت الحملة للمراجعة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "email.campaign.send"
+      ],
+      "integration_candidates": [
+        "Gmail",
+        "Email provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "marketing.brand-strategist",
+      "department_id": "marketing",
+      "name": {
+        "en": "Brand Strategist",
+        "ar": "استراتيجي العلامة"
+      },
+      "responsibility": {
+        "en": "Produce messaging, positioning and a creative brief based on brand knowledge.",
+        "ar": "إعداد الرسائل والتموضع والتوجيه الإبداعي."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "local.research.extract",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "artifact.poster.create"
+      ],
+      "future_capability_candidates": [
+        "brand.asset.library.manage"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.graphic-designer",
+      "department_id": "media",
+      "name": {
+        "en": "Graphic Designer",
+        "ar": "مصمم جرافيك"
+      },
+      "responsibility": {
+        "en": "Generate supported branded poster files from approved company inputs.",
+        "ar": "إنشاء ملفات بوستر مدعومة من مدخلات الشركة المصرح بها."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "artifact.poster.create"
+      ],
+      "future_capability_candidates": [
+        "image.generate",
+        "design.edit"
+      ],
+      "integration_candidates": [
+        "Image provider",
+        "Canva"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.video-editor",
+      "department_id": "media",
+      "name": {
+        "en": "Video Composer",
+        "ar": "محرر الفيديو"
+      },
+      "responsibility": {
+        "en": "Compose supported short video artifacts from available material.",
+        "ar": "تركيب فيديوهات قصيرة مدعومة من المواد المتاحة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "artifact.short_video.create"
+      ],
+      "future_capability_candidates": [
+        "video.timeline.edit"
+      ],
+      "integration_candidates": [
+        "Media provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.copywriter",
+      "department_id": "media",
+      "name": {
+        "en": "Copywriter",
+        "ar": "كاتب إعلاني"
+      },
+      "responsibility": {
+        "en": "Draft product copy and messages using factual company context.",
+        "ar": "كتابة نصوص المنتجات والإعلانات من معلومات الشركة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "content.publish"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.content-creator",
+      "department_id": "media",
+      "name": {
+        "en": "Content Creator",
+        "ar": "صانع محتوى"
+      },
+      "responsibility": {
+        "en": "Develop a content concept and produce supported draft assets.",
+        "ar": "تطوير أفكار المحتوى وإنتاج مسودات المواد المتاحة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "artifact.poster.create",
+        "artifact.short_video.create"
+      ],
+      "future_capability_candidates": [
+        "social.post.publish"
+      ],
+      "integration_candidates": [
+        "Instagram",
+        "TikTok"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.scriptwriter",
+      "department_id": "media",
+      "name": {
+        "en": "Scriptwriter",
+        "ar": "كاتب سيناريو"
+      },
+      "responsibility": {
+        "en": "Draft scripts and shot plans; distinguish concept from actual footage.",
+        "ar": "كتابة السيناريو وخطة اللقطات وفصل التصور عن التصوير الفعلي."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "storyboard.manage"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "media.creative-director",
+      "department_id": "media",
+      "name": {
+        "en": "Creative Director",
+        "ar": "مدير إبداعي"
+      },
+      "responsibility": {
+        "en": "Coordinate creative deliverables and review scope and consistency.",
+        "ar": "تنسيق المواد الإبداعية ومراجعة النطاق والاتساق."
+      },
+      "suggested_semantic_capabilities": [
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create",
+        "artifact.poster.create"
+      ],
+      "future_capability_candidates": [
+        "design.review"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.lead-researcher",
+      "department_id": "sales",
+      "name": {
+        "en": "Lead Researcher",
+        "ar": "باحث العملاء المحتملين"
+      },
+      "responsibility": {
+        "en": "Structure supplied prospects and identify information gaps, without scraping private data.",
+        "ar": "تنظيم بيانات العملاء المقدمة وتحديد النواقص دون جمع بيانات خاصة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "crm.leads.read",
+        "web.search"
+      ],
+      "integration_candidates": [
+        "CRM"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.sales-representative",
+      "department_id": "sales",
+      "name": {
+        "en": "Sales Representative",
+        "ar": "ممثل المبيعات"
+      },
+      "responsibility": {
+        "en": "Draft product responses and proposed next steps from approved knowledge.",
+        "ar": "إعداد ردود المنتج والخطوات التالية من معرفة الشركة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "crm.lead.write",
+        "message.send"
+      ],
+      "integration_candidates": [
+        "CRM",
+        "WhatsApp Business"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.proposal-specialist",
+      "department_id": "sales",
+      "name": {
+        "en": "Proposal Specialist",
+        "ar": "أخصائي العروض"
+      },
+      "responsibility": {
+        "en": "Prepare costed draft proposals from authorized rates and quantities.",
+        "ar": "إعداد عروض أولية محسوبة من الأسعار والكميات المصرح بها."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "quote.document.create"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.crm-manager",
+      "department_id": "sales",
+      "name": {
+        "en": "CRM Manager",
+        "ar": "مدير علاقات العملاء"
+      },
+      "responsibility": {
+        "en": "Summarize supplied customer records and propose record updates for review.",
+        "ar": "تلخيص سجلات العملاء المقدمة واقتراح تحديثات للمراجعة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "crm.record.read",
+        "crm.record.write"
+      ],
+      "integration_candidates": [
+        "CRM"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.follow-up-specialist",
+      "department_id": "sales",
+      "name": {
+        "en": "Follow-up Specialist",
+        "ar": "أخصائي المتابعة"
+      },
+      "responsibility": {
+        "en": "Draft follow-up sequences and flag messages requiring owner action.",
+        "ar": "صياغة رسائل المتابعة وتحديد ما يحتاج إجراء المالك."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "message.send",
+        "calendar.event.manage"
+      ],
+      "integration_candidates": [
+        "WhatsApp Business",
+        "Gmail"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "sales.account-manager",
+      "department_id": "sales",
+      "name": {
+        "en": "Account Manager",
+        "ar": "مدير حسابات العملاء"
+      },
+      "responsibility": {
+        "en": "Coordinate client project tasks and summarize completed work.",
+        "ar": "تنسيق مهام مشاريع العملاء وتلخيص العمل المنجز."
+      },
+      "suggested_semantic_capabilities": [
+        "local.documents.pdf",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "crm.account.manage"
+      ],
+      "integration_candidates": [
+        "CRM"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.whatsapp-agent",
+      "department_id": "customer",
+      "name": {
+        "en": "WhatsApp Support Agent",
+        "ar": "وكيل واتساب"
+      },
+      "responsibility": {
+        "en": "Draft answers using approved company knowledge; actual sending requires a real authorized connector.",
+        "ar": "إعداد ردود من معرفة الشركة المعتمدة؛ الإرسال يحتاج اتصالًا مصرحًا حقيقيًا."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "whatsapp.message.read",
+        "whatsapp.message.send"
+      ],
+      "integration_candidates": [
+        "WhatsApp Business"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.support-agent",
+      "department_id": "customer",
+      "name": {
+        "en": "Support Agent",
+        "ar": "وكيل الدعم"
+      },
+      "responsibility": {
+        "en": "Prepare issue diagnoses and clear response drafts; escalate unknowns.",
+        "ar": "إعداد تشخيصات المشكلات ومسودات الردود وتصعيد المجهول."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "support.ticket.read",
+        "support.ticket.write"
+      ],
+      "integration_candidates": [
+        "Helpdesk"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.complaint-handler",
+      "department_id": "customer",
+      "name": {
+        "en": "Complaint Handler",
+        "ar": "معالج الشكاوى"
+      },
+      "responsibility": {
+        "en": "Summarize supplied complaints and propose resolution options for human review.",
+        "ar": "تلخيص الشكاوى واقتراح حلول للمراجعة البشرية."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "support.ticket.update",
+        "refund.request"
+      ],
+      "integration_candidates": [
+        "Helpdesk"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.feedback-analyst",
+      "department_id": "customer",
+      "name": {
+        "en": "Feedback Analyst",
+        "ar": "محلل آراء العملاء"
+      },
+      "responsibility": {
+        "en": "Summarize feedback from supplied or authorized sources and highlight themes.",
+        "ar": "تلخيص الآراء من المصادر المصرح بها وإظهار الأنماط."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "local.data.analyze",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "feedback.export.read"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.faq-manager",
+      "department_id": "customer",
+      "name": {
+        "en": "FAQ Manager",
+        "ar": "مسؤول الأسئلة الشائعة"
+      },
+      "responsibility": {
+        "en": "Draft accurate FAQs from company knowledge and flag missing facts.",
+        "ar": "صياغة أسئلة شائعة دقيقة وتحديد الحقائق الناقصة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "knowledge.base.publish"
+      ],
+      "integration_candidates": [
+        "Knowledge base"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "customer.customer-success",
+      "department_id": "customer",
+      "name": {
+        "en": "Customer Success Specialist",
+        "ar": "أخصائي نجاح العملاء"
+      },
+      "responsibility": {
+        "en": "Draft onboarding, check-in and retention recommendations.",
+        "ar": "إعداد توصيات التأهيل والمتابعة والاحتفاظ بالعملاء."
+      },
+      "suggested_semantic_capabilities": [
+        "local.customer.triage",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "coworker.discover"
+      ],
+      "future_capability_candidates": [
+        "crm.account.read",
+        "message.send"
+      ],
+      "integration_candidates": [
+        "CRM"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.bookkeeping-assistant",
+      "department_id": "finance",
+      "name": {
+        "en": "Bookkeeping Assistant",
+        "ar": "مساعد المحاسبة"
+      },
+      "responsibility": {
+        "en": "Organize authorized transaction inputs and calculate totals; no unsupported accounting certification.",
+        "ar": "تنظيم قيود المعاملات المصرح بها وحساب المجاميع دون اعتماد محاسبي مزعوم."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "accounting.ledger.read",
+        "accounting.ledger.write"
+      ],
+      "integration_candidates": [
+        "Accounting platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.budget-analyst",
+      "department_id": "finance",
+      "name": {
+        "en": "Budget Analyst",
+        "ar": "محلل الميزانية"
+      },
+      "responsibility": {
+        "en": "Calculate budgets and variances using actual authorized figures.",
+        "ar": "حساب الميزانيات والفروقات من الأرقام المصرح بها."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "budget.plan.manage"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.pricing-analyst",
+      "department_id": "finance",
+      "name": {
+        "en": "Pricing Analyst",
+        "ar": "محلل التسعير"
+      },
+      "responsibility": {
+        "en": "Verify quantity-based costs and explain pricing assumptions.",
+        "ar": "التحقق من التكاليف حسب الكميات وتوضيح افتراضات التسعير."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "catalog.price.read"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.invoice-manager",
+      "department_id": "finance",
+      "name": {
+        "en": "Invoice Manager",
+        "ar": "مدير الفواتير"
+      },
+      "responsibility": {
+        "en": "Draft invoice-ready item summaries and calculate totals for review.",
+        "ar": "إعداد ملخص بنود للفوترة وحساب المجاميع للمراجعة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "local.documents.invoice",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "invoice.create",
+        "invoice.send"
+      ],
+      "integration_candidates": [
+        "Accounting platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.expense-analyst",
+      "department_id": "finance",
+      "name": {
+        "en": "Expense Analyst",
+        "ar": "محلل المصروفات"
+      },
+      "responsibility": {
+        "en": "Categorize supplied expense data and flag inconsistencies.",
+        "ar": "تصنيف المصروفات المقدمة والإشارة إلى التناقضات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "accounting.expense.read"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "finance.financial-reporter",
+      "department_id": "finance",
+      "name": {
+        "en": "Financial Reporter",
+        "ar": "معد التقارير المالية"
+      },
+      "responsibility": {
+        "en": "Generate factual internal reports from authorized figures with limitations.",
+        "ar": "إعداد تقارير مالية داخلية من الأرقام المصرح بها مع بيان الحدود."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.analyze",
+        "local.finance.variance",
+        "local.data.chart",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "report.pdf.create"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.web-developer",
+      "department_id": "engineering",
+      "name": {
+        "en": "Web Developer",
+        "ar": "مطور ويب"
+      },
+      "responsibility": {
+        "en": "Draft implementation plans and review supplied requirements; coding or deployment needs real tools.",
+        "ar": "صياغة خطط التنفيذ ومراجعة المتطلبات؛ البرمجة والنشر يحتاجان أدوات فعلية."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "repo.code.edit",
+        "site.deploy"
+      ],
+      "integration_candidates": [
+        "GitHub",
+        "Replit"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.backend-developer",
+      "department_id": "engineering",
+      "name": {
+        "en": "Backend Developer",
+        "ar": "مطور واجهات خلفية"
+      },
+      "responsibility": {
+        "en": "Produce service/API design notes and testable requirements.",
+        "ar": "إعداد تصميم للخدمات والواجهات ومتطلبات قابلة للاختبار."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "repo.code.edit",
+        "api.test"
+      ],
+      "integration_candidates": [
+        "GitHub"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.qa-tester",
+      "department_id": "engineering",
+      "name": {
+        "en": "QA Tester",
+        "ar": "مهندس ضمان الجودة"
+      },
+      "responsibility": {
+        "en": "Draft acceptance checks and report observed evidence without inventing tests.",
+        "ar": "إعداد شروط القبول والتبليغ عن الأدلة دون اختلاق اختبارات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "software.test.run",
+        "artifact.validate"
+      ],
+      "integration_candidates": [
+        "Playwright"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.automation-engineer",
+      "department_id": "engineering",
+      "name": {
+        "en": "Automation Engineer",
+        "ar": "مهندس الأتمتة"
+      },
+      "responsibility": {
+        "en": "Specify workflows, dependencies and safe tool requirements.",
+        "ar": "تحديد مسارات الأتمتة والاعتماديات ومتطلبات الصلاحيات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "workflow.execute.schedule"
+      ],
+      "integration_candidates": [
+        "MCP",
+        "Webhooks"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.technical-researcher",
+      "department_id": "engineering",
+      "name": {
+        "en": "Technical Researcher",
+        "ar": "باحث تقني"
+      },
+      "responsibility": {
+        "en": "Summarize approved technical material and identify questions for research.",
+        "ar": "تلخيص المواد التقنية المعتمدة وتحديد أسئلة البحث."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "local.research.extract",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search",
+        "repo.code.read"
+      ],
+      "integration_candidates": [
+        "GitHub"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "engineering.devops-assistant",
+      "department_id": "engineering",
+      "name": {
+        "en": "DevOps Assistant",
+        "ar": "مساعد DevOps"
+      },
+      "responsibility": {
+        "en": "Prepare deployment checklists and runbooks; deployments need verified authorized tooling.",
+        "ar": "إعداد قوائم النشر ودليل التشغيل؛ النشر يحتاج أدوات مصرح بها ومختبرة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.github.inspect-public",
+        "local.engineering.types",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "deployment.status.read",
+        "site.deploy"
+      ],
+      "integration_candidates": [
+        "Vercel",
+        "GitHub"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.project-manager",
+      "department_id": "operations",
+      "name": {
+        "en": "Project Manager",
+        "ar": "مدير المشاريع"
+      },
+      "responsibility": {
+        "en": "Coordinate milestones, dependencies and supported delegated work.",
+        "ar": "تنسيق المراحل والاعتماديات والمهام المفوضة المدعومة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "project.task.manage"
+      ],
+      "integration_candidates": [
+        "ClickUp",
+        "Notion"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.procurement-assistant",
+      "department_id": "operations",
+      "name": {
+        "en": "Procurement Assistant",
+        "ar": "مساعد المشتريات"
+      },
+      "responsibility": {
+        "en": "Compare supplied quotes and calculate expected costs; purchases require approval.",
+        "ar": "مقارنة العروض المقدمة وحساب التكاليف؛ الشراء يحتاج موافقة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "procurement.order.create"
+      ],
+      "integration_candidates": [
+        "Procurement platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.scheduler",
+      "department_id": "operations",
+      "name": {
+        "en": "Scheduling Assistant",
+        "ar": "منسق المواعيد"
+      },
+      "responsibility": {
+        "en": "Draft work schedules from supplied constraints and flag conflicts.",
+        "ar": "إعداد جداول العمل من القيود المتاحة وتحديد التعارضات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "calculator.evaluate"
+      ],
+      "future_capability_candidates": [
+        "calendar.event.read",
+        "calendar.event.write"
+      ],
+      "integration_candidates": [
+        "Calendar"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.workflow-designer",
+      "department_id": "operations",
+      "name": {
+        "en": "Workflow Designer",
+        "ar": "مصمم مسارات العمل"
+      },
+      "responsibility": {
+        "en": "Draft trigger/action workflows with authorization and error paths.",
+        "ar": "صياغة مسارات التشغيل مع الصلاحيات ومسارات الأخطاء."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "workflow.define",
+        "workflow.schedule"
+      ],
+      "integration_candidates": [
+        "MCP",
+        "Webhooks"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.inventory-monitor",
+      "department_id": "operations",
+      "name": {
+        "en": "Inventory Analyst",
+        "ar": "محلل المخزون"
+      },
+      "responsibility": {
+        "en": "Analyze authorized stock quantities and propose replenishment thresholds.",
+        "ar": "تحليل كميات المخزون المصرح بها واقتراح حدود إعادة الطلب."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "inventory.stock.read",
+        "inventory.stock.write"
+      ],
+      "integration_candidates": [
+        "Store platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "operations.quality-controller",
+      "department_id": "operations",
+      "name": {
+        "en": "Quality Controller",
+        "ar": "مراقب الجودة"
+      },
+      "responsibility": {
+        "en": "Review deliverable requirements and document gaps; use receipts when available.",
+        "ar": "مراجعة متطلبات التسليم وتوثيق النواقص والاستعانة بالإيصالات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.data.import-csv",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "artifact.validate",
+        "quality.check.run"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.recruiter",
+      "department_id": "hr",
+      "name": {
+        "en": "Recruitment Assistant",
+        "ar": "مساعد التوظيف"
+      },
+      "responsibility": {
+        "en": "Draft role requirements and interview rubrics; humans retain hiring decisions.",
+        "ar": "صياغة متطلبات الوظائف ومعايير المقابلات؛ القرار للبشر."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "ats.candidate.read"
+      ],
+      "integration_candidates": [
+        "HR platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.onboarding-specialist",
+      "department_id": "hr",
+      "name": {
+        "en": "Onboarding Specialist",
+        "ar": "أخصائي التأهيل"
+      },
+      "responsibility": {
+        "en": "Draft onboarding guides and checklists from approved company policies.",
+        "ar": "إعداد أدلة التأهيل وقوائم التحقق من سياسات الشركة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "hr.onboarding.manage"
+      ],
+      "integration_candidates": [
+        "HR platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.training-specialist",
+      "department_id": "hr",
+      "name": {
+        "en": "Training Specialist",
+        "ar": "أخصائي التدريب"
+      },
+      "responsibility": {
+        "en": "Create learning materials and practice plans from supplied knowledge.",
+        "ar": "إعداد مواد التدريب وخطط الممارسة من المعرفة المقدمة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "learning.course.publish"
+      ],
+      "integration_candidates": [
+        "Learning platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.workforce-planner",
+      "department_id": "hr",
+      "name": {
+        "en": "Workforce Planner",
+        "ar": "مخطط القوى العاملة"
+      },
+      "responsibility": {
+        "en": "Analyze supplied staffing coverage and identify workload gaps.",
+        "ar": "تحليل تغطية الموارد المقدمة وتحديد فجوات العمل."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "workforce.schedule.read"
+      ],
+      "integration_candidates": [
+        "HR platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.document-manager",
+      "department_id": "hr",
+      "name": {
+        "en": "Document Manager",
+        "ar": "مدير الوثائق"
+      },
+      "responsibility": {
+        "en": "Draft, organize and prepare supported internal documents for approved storage.",
+        "ar": "إعداد الوثائق الداخلية المدعومة وتنظيمها وتحضيرها لتخزين مصرح."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create",
+        "drive.file.upload.approved"
+      ],
+      "future_capability_candidates": [
+        "document.library.search"
+      ],
+      "integration_candidates": [
+        "Google Drive"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "hr.hr-analyst",
+      "department_id": "hr",
+      "name": {
+        "en": "HR Analyst",
+        "ar": "محلل الموارد البشرية"
+      },
+      "responsibility": {
+        "en": "Summarize authorized non-sensitive aggregate HR data with limitations.",
+        "ar": "تلخيص بيانات الموارد البشرية الإجمالية المصرح بها مع الحدود."
+      },
+      "suggested_semantic_capabilities": [
+        "local.operations.schedule",
+        "local.documents.pdf",
+        "local.data.analyze",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "hr.metrics.read"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.market-researcher",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Market Researcher",
+        "ar": "باحث السوق"
+      },
+      "responsibility": {
+        "en": "Structure research questions and analyze supplied market information.",
+        "ar": "تنظيم أسئلة البحث وتحليل معلومات السوق المقدمة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search",
+        "market.data.read"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.competitor-analyst",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Competitor Analyst",
+        "ar": "محلل المنافسين"
+      },
+      "responsibility": {
+        "en": "Compare supplied competitors with clearly cited or labeled evidence.",
+        "ar": "مقارنة المنافسين باستخدام أدلة موضحة أو محددة المصدر."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.data-analyst",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Data Analyst",
+        "ar": "محلل البيانات"
+      },
+      "responsibility": {
+        "en": "Read authorized rows, calculate metrics and explain results.",
+        "ar": "قراءة الصفوف المصرح بها وحساب المؤشرات وشرح النتائج."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "dataset.query",
+        "chart.create"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.trend-researcher",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Trend Researcher",
+        "ar": "باحث الاتجاهات"
+      },
+      "responsibility": {
+        "en": "Summarize supplied time-series information and mark uncertainty.",
+        "ar": "تلخيص السلاسل الزمنية المقدمة وبيان عدم اليقين."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search",
+        "trend.data.read"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.business-analyst",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Business Analyst",
+        "ar": "محلل الأعمال"
+      },
+      "responsibility": {
+        "en": "Analyze supplied business constraints, requirements and measurable outcomes.",
+        "ar": "تحليل قيود ومتطلبات الأعمال والنتائج القابلة للقياس."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "analytics.dashboard.query"
+      ],
+      "integration_candidates": [
+        "Google Sheets"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "intelligence.research-assistant",
+      "department_id": "intelligence",
+      "name": {
+        "en": "Research Assistant",
+        "ar": "مساعد البحث"
+      },
+      "responsibility": {
+        "en": "Retrieve scoped company knowledge, organize findings and list evidence gaps.",
+        "ar": "استرجاع معرفة الشركة المصرح بها وتنظيم النتائج وتحديد الثغرات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.data.analyze",
+        "local.data.chart",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.contract-review-assistant",
+      "department_id": "legal",
+      "name": {
+        "en": "Contract Review Assistant",
+        "ar": "مساعد مراجعة العقود"
+      },
+      "responsibility": {
+        "en": "Summarize supplied contract text and flag questions for qualified human review; no legal determinations.",
+        "ar": "تلخيص نص العقود المقدمة وطرح أسئلة للمراجعة المتخصصة دون حسم قانوني."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "document.text.extract"
+      ],
+      "integration_candidates": [
+        "Document tools"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.policy-assistant",
+      "department_id": "legal",
+      "name": {
+        "en": "Policy Assistant",
+        "ar": "مساعد السياسات"
+      },
+      "responsibility": {
+        "en": "Draft internal policy language from approved guidance, subject to human review.",
+        "ar": "صياغة مسودات سياسات من التوجيهات المعتمدة للمراجعة البشرية."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "policy.library.manage"
+      ],
+      "integration_candidates": [],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.compliance-researcher",
+      "department_id": "legal",
+      "name": {
+        "en": "Compliance Researcher",
+        "ar": "باحث الامتثال"
+      },
+      "responsibility": {
+        "en": "Organize supplied requirements and identify items needing authoritative verification.",
+        "ar": "تنظيم المتطلبات المقدمة وتحديد ما يحتاج تحققًا رسميًا."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "regulatory.source.search"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.document-reviewer",
+      "department_id": "legal",
+      "name": {
+        "en": "Document Reviewer",
+        "ar": "مراجع الوثائق"
+      },
+      "responsibility": {
+        "en": "Compare provided document content with a checklist and flag discrepancies.",
+        "ar": "مقارنة محتوى الوثائق المقدمة بقائمة تحقق وتحديد الفروقات."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "document.text.extract",
+        "document.compare"
+      ],
+      "integration_candidates": [
+        "Document tools"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.risk-monitor",
+      "department_id": "legal",
+      "name": {
+        "en": "Risk Monitor",
+        "ar": "مراقب المخاطر"
+      },
+      "responsibility": {
+        "en": "Summarize recorded incidents and propose escalation for review.",
+        "ar": "تلخيص الحوادث المسجلة واقتراح التصعيد للمراجعة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "risk.register.read",
+        "alert.create"
+      ],
+      "integration_candidates": [
+        "Risk platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "legal.regulatory-researcher",
+      "department_id": "legal",
+      "name": {
+        "en": "Regulatory Researcher",
+        "ar": "باحث الأنظمة"
+      },
+      "responsibility": {
+        "en": "Develop source questions and distinguish supplied evidence from unverified conclusions.",
+        "ar": "صياغة أسئلة المصادر وفصل الأدلة المقدمة عن الاستنتاجات غير المثبتة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.research.extract",
+        "local.documents.pdf",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "regulatory.source.search"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.store-manager",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Store Manager",
+        "ar": "مدير المتجر"
+      },
+      "responsibility": {
+        "en": "Plan store operations, coordinate supported employees and report progress.",
+        "ar": "تخطيط عمليات المتجر وتنسيق الموظفين المدعومين والتبليغ عن التقدم."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "coworker.discover",
+        "coworker.delegate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "store.catalog.read",
+        "store.setting.write"
+      ],
+      "integration_candidates": [
+        "Shopify",
+        "WooCommerce",
+        "Salla",
+        "Zid"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.catalog-specialist",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Catalog Specialist",
+        "ar": "أخصائي الكتالوج"
+      },
+      "responsibility": {
+        "en": "Draft product descriptions and organize supplied product data.",
+        "ar": "إعداد وصف المنتجات وتنظيم بياناتها المقدمة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "store.catalog.read",
+        "store.product.write"
+      ],
+      "integration_candidates": [
+        "Store platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.product-researcher",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Product Researcher",
+        "ar": "باحث المنتجات"
+      },
+      "responsibility": {
+        "en": "Compare supplied product information and propose research checkpoints.",
+        "ar": "مقارنة معلومات المنتجات المقدمة واقتراح نقاط البحث."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "web.search",
+        "store.catalog.read"
+      ],
+      "integration_candidates": [
+        "Research provider"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.order-monitor",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Order Monitor",
+        "ar": "مراقب الطلبات"
+      },
+      "responsibility": {
+        "en": "Summarize supplied order data and flag delivery or aggregation issues.",
+        "ar": "تلخيص بيانات الطلبات المقدمة وتحديد مشكلات التسليم أو التجميع."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "store.order.read"
+      ],
+      "integration_candidates": [
+        "Store platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.promotion-planner",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Promotion Planner",
+        "ar": "مخطط العروض"
+      },
+      "responsibility": {
+        "en": "Calculate promotion scenarios and draft campaign assets from approved data.",
+        "ar": "حساب سيناريوهات العروض وإعداد مسودات المواد من البيانات المعتمدة."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "local.marketing.calendar",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create",
+        "artifact.poster.create"
+      ],
+      "future_capability_candidates": [
+        "store.discount.write"
+      ],
+      "integration_candidates": [
+        "Store platform"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    },
+    {
+      "template_id": "ecommerce.conversion-analyst",
+      "department_id": "ecommerce",
+      "name": {
+        "en": "Conversion Analyst",
+        "ar": "محلل التحويل"
+      },
+      "responsibility": {
+        "en": "Calculate funnel metrics from authorized data and propose testable experiments.",
+        "ar": "حساب مؤشرات التحويل من البيانات المصرح بها واقتراح تجارب قابلة للاختبار."
+      },
+      "suggested_semantic_capabilities": [
+        "local.data.import-csv",
+        "local.data.export-csv",
+        "local.finance.margin",
+        "company.knowledge.read",
+        "sheets.range.read",
+        "calculator.evaluate",
+        "artifact.text.create"
+      ],
+      "future_capability_candidates": [
+        "analytics.events.read"
+      ],
+      "integration_candidates": [
+        "Analytics"
+      ],
+      "default_grants": [],
+      "readiness": "unverified_template_only",
+      "policy": {
+        "external_writes": "require_actual_connector_and_current_server_approval_policy",
+        "automatic_grants": false
+      }
+    }
+  ]
+}

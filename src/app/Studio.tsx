@@ -1,3 +1,4 @@
+import { WorkMarkers } from '../scene/WorkMarkers'
 import { ExecutionBridge } from './ExecutionBridge'
 import { useExecution } from './executionClient'
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -5,7 +6,8 @@ import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ACESFilmicToneMapping, PCFShadowMap } from 'three'
 import { useStudio } from '../studio/store'
-import { deriveRooms } from '../studio/attachments'
+import { deriveFloor } from '../studio/workforce'
+import { Station } from '../scene/Station'
 import type { RoomDefinition } from '../contracts/studio'
 import { StudioUI } from '../ui/StudioUI'
 import { CameraRig } from '../scene/CameraRig'
@@ -28,24 +30,37 @@ class ViewBoundary extends Component<{children:ReactNode; fallback:ReactNode},{f
 function Room({room,simulations,animate}:{room:RoomDefinition;simulations:CompanySimulation;animate:boolean}) {
   const frame=()=>readActivity(simulations,room.robot?.id)
   const select=useStudio(s=>s.selectRoom)
-  return <RoomArrival center={room.center} animate={animate}>
+  return <RoomArrival center={room.center} animate={animate} roomId={room.stations?room.id:undefined} size={room.stations?room.size:undefined}>
     <Architecture room={room} readActivity={frame} onSelect={()=>select(room.id)}/>
   </RoomArrival>
 }
 
-export function Studio({officeControls,officePreview=false}:{officeControls?:ReactNode;officePreview?:boolean}={}) {
+export function Studio({officeControls,officePreview=false,work}:{officeControls?:ReactNode;officePreview?:boolean;work?:React.ComponentProps<typeof WorkMarkers>}={}) {
   const running = useStudio(s=>s.running)
+  const snapshot=useExecution(s=>s.snapshot)
+  const showcase=useStudio(s=>s.showcase)
+  const classic=!officeControls&&!showcase&&new URLSearchParams(location.search).has('classic')
+  useLayoutEffect(()=>{
+    if(classic)useStudio.getState().syncWorkforce(snapshot?.employees??[])
+  },[classic,snapshot])
   const executionActive=useExecution(s=>s.hasProjection)
   const quality = useStudio(s=>s.quality)
   const layout = useStudio(s=>s.layout)
-  const rooms = useMemo(()=>deriveRooms(layout),[layout])
+  const workforce=useStudio(s=>s.workforce)
+  const rooms = useMemo(()=>deriveFloor(layout,workforce),[layout,workforce])
+  const radius=workforce?Math.max(0,...rooms.map(r=>Math.hypot(Math.abs(r.center[0])+r.size[0]/2,Math.abs(r.center[2])+r.size[1]/2))):0
   const roomIds=useRef(new Set(rooms.map(room=>room.id)))
   const added=rooms.filter(room=>!roomIds.current.has(room.id)).map(room=>room.id)
   useLayoutEffect(()=>{roomIds.current=new Set(rooms.map(room=>room.id))},[rooms])
   const topology=layout.departments.map(d=>d.slot+':'+d.templateId).sort().join('|')
   const simulations=useSimulationRegistry()
   const [visible, setVisible] = useState(!document.hidden)
-  const [lost, setLost] = useState(false)
+  const [lost, setLost] = useState(()=>{
+    if(!work)return false
+    const probe=document.createElement('canvas').getContext('webgl2')
+    probe?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !probe
+  })
   const [generation, setGeneration] = useState(0)
   useEffect(() => {
     const change = () => setVisible(!document.hidden)
@@ -54,7 +69,8 @@ export function Studio({officeControls,officePreview=false}:{officeControls?:Rea
   }, [])
   function retry() { setLost(false); setGeneration(value=>value+1) }
   const Surface=officeControls?'div':'main'
-  const fallback = <div className="scene-recovery" role="status"><strong>3D view unavailable</strong><span>Room controls are still available.</span><button onClick={retry}>Retry 3D view</button></div>
+  const ar=work?.ar
+  const fallback = <div className="scene-recovery" role="status"><strong>{ar?'العرض ثلاثي الأبعاد غير متاح':'3D view unavailable'}</strong><span>{ar?'لا تزال أدوات التحكم بالمكاتب متاحة.':'Room controls are still available.'}</span><button onClick={retry}>{ar?'إعادة المحاولة':'Retry 3D view'}</button></div>
   return <Simulation registry={simulations} running={running && visible && !lost}><Surface className={officeControls?'embedded-office':undefined}>
     <div id="studio-view" role="region" aria-label="Interactive 3D office" onContextMenu={e=>e.preventDefault()}>
       {lost ? fallback : <ViewBoundary key={generation} fallback={fallback}>
@@ -66,10 +82,14 @@ export function Studio({officeControls,officePreview=false}:{officeControls?:Rea
             gl.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();setLost(true)},{once:true})
           }} fallback={fallback}>
           <Suspense fallback={null}>
-            <Stage quality={quality} topology={topology} expanded={rooms.length>3}/>
+            <Stage quality={quality} topology={topology} expanded={rooms.length>3} radius={radius}/>
             {rooms.map(room=><Room key={room.id} room={room} animate={added.includes(room.id)} simulations={simulations}/>)}
             <Connections/>
             {rooms.map(room=>{
+              if(room.stations)return room.stations.map(person=>
+                <Station key={person.employeeId} room={room} station={person}>
+                  <MovingRobot seated registry={simulations} id={person.robotId} accent={room.accent} position={[0,0,0]}/>
+                </Station>)
               if(!room.robot||room.template.kind==='lounge')return null
               const [x,y,z]=room.center
               const [sx,sy,sz]=room.template.seat
@@ -78,11 +98,11 @@ export function Studio({officeControls,officePreview=false}:{officeControls?:Rea
             })}
           </Suspense>
           <CameraRig simulation={simulations}/>
-          <ActivityProjection simulation={simulations}/>
+          {work?<WorkMarkers {...work}/>:workforce&&!classic?null:<ActivityProjection simulation={simulations}/>}
           {new URLSearchParams(location.search).has('benchmark') && <Benchmark simulation={simulations}/>}
         </Canvas>
       </ViewBoundary>}
-      {!lost && !officePreview && <ActivityOverlay executionOnly={!!officeControls}/>}
+      {!lost && !work && (!workforce||classic) && !officePreview && <ActivityOverlay executionOnly={!!officeControls}/>}
     </div>
     <ExecutionBridge registry={simulations} poll={!officeControls}/>
     {officeControls??<StudioUI/>}

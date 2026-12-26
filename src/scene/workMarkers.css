@@ -1,0 +1,40 @@
+.work-overlay { pointer-events:none }
+.work-edge { filter:drop-shadow(0 1px 2px #090e18) }
+.work-pin {
+  position:absolute; top:0; left:0; visibility:hidden; pointer-events:auto;
+  width:max-content; max-width:min(184px,32vw);
+  border:1px solid #ffffff38; border-radius:9px;
+  background:#0d1218f5; box-shadow:0 4px 12px #0004,0 1px 3px #0006;
+}
+.work-pin:hover,.work-pin:focus-within { border-color:#9ca7af }
+.work-pin[data-selected=true] { border-color:#c7f77a; box-shadow:0 0 0 2px #c7f77a33,0 4px 12px #0006 }
+.work-overlay .work-pin button {
+  display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr);
+  column-gap:7px; margin:0; padding:6px 10px; width:100%; border:none; border-radius:8px;
+  text-align:start; color:#eef2f4; background:none; cursor:pointer; font-family:inherit;
+  font-size:13px; font-weight:600; line-height:1.35;
+}
+.work-pin button:hover { background:#ffffff0c }
+.work-pin i { width:9px; height:9px; border-radius:50% }
+.work-pin bdi { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.work-pin bdi+bdi { grid-column:2; font-size:12px; color:#b4c1ce; font-weight:400 }
+.work-overlay .work-pin button[data-status] {
+  display:block; border-top:1px solid #ffffff26; color:#8dc6ff;
+  font-size:12px; border-radius:0 0 8px 8px; text-align:center;
+}
+.work-overlay .work-pin button:is([data-status=approval],[data-status=partial],[data-status^=needs]) { color:#ffcf83 }
+.work-overlay .work-pin button:is([data-status=failed],[data-status=blocked],[data-status=unsupported]) { color:#ff9e98 }
+.work-overlay .work-pin button[data-status=completed] { color:#c7f77a }
+.work-overlay .work-pin button[data-status=cancelled] { color:#b4c1ce }
+@media(max-width:720px){
+  .work-overlay .work-pin button { font-size:12px; padding:5px 7px }
+  .work-pin[data-selected=false] bdi+bdi { display:none }
+}
+
+.work-pin:has([data-status=approval]){border-color:#ffcf83}
+.work-pin:has([data-status=running]){border-color:#8dc6ff}
+@media(prefers-reduced-motion:no-preference){
+  .work-edge[data-working=true]{animation:work-transfer 1.3s linear infinite}
+  @keyframes work-transfer{to{stroke-dashoffset:-22}}
+  .work-pin{transition:border-color .16s,box-shadow .16s}
+}

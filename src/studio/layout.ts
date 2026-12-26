@@ -44,7 +44,7 @@ export function defaultLayout(): CompanyLayout {
   return { version: 2, companyName: 'VISION Company', departments: [instantiateDepartment(engineering, 'east', 'engineering')] }
 }
 
-function readDepartment(value: unknown, version: 1 | 2): Department {
+function readDepartment(value: unknown, version: 1 | 2 | 3): Department {
   if (!isRecord(value)) throw new Error('Invalid department record.')
   const id = readId(value.id)
   const template = templates.find(option => option.id === value.templateId)
@@ -55,7 +55,10 @@ function readDepartment(value: unknown, version: 1 | 2): Department {
   // The v1 import format stored department identity, slot and template. Its optional
   // customization fields receive template defaults before the common validation below.
   const record = version === 1 ? { ...defaults, ...value } : value
-  const rawRobot = record.robot
+  // V3 stores floor geometry and decoration only. Legacy simulation metadata is
+  // reconstructed for the shared editor, never used as an employee identity.
+  if(version===3&&Object.hasOwn(record,'robot'))throw new Error('Employee data cannot be imported with a floor plan.')
+  const rawRobot = version===3 ? defaults.robot : record.robot
   if (!isRecord(rawRobot)) throw new Error('Each department needs one robot record.')
   const robot = version === 1 ? { ...defaults.robot, ...rawRobot } : rawRobot
   const activity = robot.activity
@@ -76,7 +79,7 @@ function readDepartment(value: unknown, version: 1 | 2): Department {
 }
 
 export function validateLayout(value: unknown): CompanyLayout {
-  if (!isRecord(value) || (value.version !== 2 && value.version !== 1)) {
+  if (!isRecord(value) || (value.version !== 3 && value.version !== 2 && value.version !== 1)) {
     throw new Error('The layout has an unsupported or missing version.')
   }
   const version = value.version
@@ -98,6 +101,11 @@ export function validateLayout(value: unknown): CompanyLayout {
     robotIds.add(department.robot.id)
   }
   return { version: 2, companyName, departments }
+}
+
+export function floorDocument(layout:CompanyLayout){
+  return {version:3,companyName:layout.companyName,
+    departments:layout.departments.map(({id,slot,templateId,name,accent})=>({id,slot,templateId,name,accent}))}
 }
 
 export function parseLayout(raw: string): CompanyLayout {

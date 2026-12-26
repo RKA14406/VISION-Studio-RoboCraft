@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, useMemo } from 'react'
 import type { CSSProperties } from 'react'
+import {useExecution} from '../app/executionClient'
 import { useApprovalAgent, useRobotActivity } from '../app/Simulation'
 import type { RobotIdentity } from '../contracts/studio'
 import { attachments, deriveRooms } from '../studio/attachments'
@@ -96,6 +97,9 @@ function RobotStatus({robot}: {robot:RobotIdentity}) {
 function Inspector() {
   const selected = useStudio(s => s.selected)
   const selectedRobot = useStudio(s => s.selectedRobot)
+  const workforce=useStudio(s=>s.workforce)
+  const people=useExecution(s=>s.snapshot?.employees)?.filter(e=>e.departmentId===selected)??[]
+  const person=people.find(p=>p.robotId===selectedRobot)??people[0]
   const mode = useStudio(s => s.mode)
   const open = useStudio(s => s.panelOpen)
   const clean = useStudio(s => s.cleanView)
@@ -133,7 +137,7 @@ function Inspector() {
             <div className="room-symbol"><Icon name={department ? templateIcon[department.templateId] : 'hub'} size={22}/></div>
             <div><h2>{room.name}</h2><p className="room-subtitle">{department ? room.name===template?.name?'Department':template?.name : 'Company gathering space'}</p></div>
           </div>
-          {department && <RobotStatus robot={department.robot}/>}
+          {department&&(!workforce?<RobotStatus robot={department.robot}/>:person?<RobotStatus robot={{id:person.robotId,name:person.name,role:person.role,activity:'auto'}}/>:<p>Empty department</p>)}
           <div className="room-actions">
             <button type="button" className="focus-room" onClick={() => camera('focus')}><Icon name="focus" size={16}/>Focus room</button>
             {department && <DepartmentEditor key={department.id} department={department}/>}

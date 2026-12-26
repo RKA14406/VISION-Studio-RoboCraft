@@ -1,9 +1,12 @@
+import {businessCatalog} from '../contracts/business'
+import {tr,uiLocale} from '../ui/locale'
 import type { ReactNode } from 'react'
 import { Icon } from '../ui/Icons'
 import type { CapabilityId, Employee, ExecutionSnapshot, Task, TaskStatus } from '../contracts/execution'
-import { taskActive } from '../contracts/execution'
+import { taskActive,capabilityIds,capabilityCatalog,businessOutputs } from '../contracts/execution'
 
 export const abilityInfo:Record<CapabilityId,{label:string;detail:string;example?:string;google?:boolean;media?:boolean}>={
+  ...businessCatalog,
   'knowledge-management.retrieve-knowledge':{label:'Read company knowledge',detail:'Look up facts you have approved for this company.',example:'Summarize what our company offers to a new customer.'},
   'data-bi.calculate-metric':{label:'Calculate costs',detail:'Calculate totals and budgets from prices and quantities.',example:'Calculate the total cost of 6 units at 2.50 JOD each plus a 3 JOD setup fee.'},
   'documents-productivity.draft-document':{label:'Create text reports',detail:'Create a downloadable plain-text report.',example:'Create a downloadable text report with three practical ideas to improve customer onboarding.'},
@@ -27,8 +30,12 @@ const statusLabels:Record<TaskStatus,string>={queued:'Queued',running:'Working',
   'needs-information':'Needs information','needs-permission':'Needs permission',partial:'Partially completed',completed:'Completed',
   unsupported:'Unsupported',blocked:'Needs attention',cancelled:'Cancelled',failed:'Failed'}
 export function Status({status,legacy=false}:{status:TaskStatus;legacy?:boolean}) {
-  if(legacy&&status==='completed')return <span className="wf-status" title="This run predates deliverable and outcome verification."><i/>Finished · legacy</span>
-  return <span className={'wf-status wf-status-'+status}><i/>{statusLabels[status]}</span>
+  if(legacy&&status==='completed')return <span className="wf-status" title={tr("This run predates deliverable and outcome verification.")}><i/>{tr("Finished · legacy")}</span>
+  return <span className={'wf-status wf-status-'+status}><i/>{tr(statusLabels[status])}</span>
+}
+export function taskTitle(task:Task){
+  const operation=task.mode==='local-tool'&&capabilityIds.find(id=>capabilityCatalog[id].label===task.label)
+  return operation?tr(abilityInfo[operation].label):task.label
 }
 export function activeFor(employee:Employee,tasks:Task[]) {
   return tasks.find(task=>task.employeeId===employee.employeeId&&taskActive(task.status))
@@ -38,9 +45,9 @@ export function money(amount:number) {
     maximumFractionDigits:6}).format(amount/1_000_000)
 }
 export function date(value:string) {
-  return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(value))
+  return new Intl.DateTimeFormat(uiLocale(),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(value))
 }
-export function errorText(error:unknown) {return error instanceof Error?error.message:'Something went wrong. Try again.'}
+export function errorText(error:unknown) {return error instanceof Error?tr(error.message):tr('Something went wrong. Try again.')}
 
 export function PageTitle({title,subtitle,actions}:{title:string;subtitle?:string;actions?:ReactNode}) {
   return <header className="wf-page-title"><div><h1 tabIndex={-1}>{title}</h1>{subtitle&&<p>{subtitle}</p>}</div>
@@ -56,5 +63,5 @@ export function Button({children,onClick,kind='secondary',icon,disabled=false,ty
   return <button type={type} className={'wf-button wf-'+kind} onClick={onClick} disabled={disabled}>
     {icon&&<Icon name={icon} size={16}/>}<span>{children}</span></button>
 }
-export const outputLabels={report:'Text report',poster:'PNG poster',reel:'MP4 video','drive-upload':'Private Drive upload',
+export const outputLabels={...Object.fromEntries(Object.entries(businessOutputs).map(([name,id])=>[name,abilityInfo[id].label])) as Record<keyof typeof businessOutputs,string>,knowledge:'Read company knowledge',report:'Text report',poster:'PNG poster',reel:'MP4 video','drive-upload':'Private Drive upload',
   'sheets-read':'Spreadsheet read',calculation:'Verified calculation'} as const

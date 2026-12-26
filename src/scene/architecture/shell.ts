@@ -15,7 +15,7 @@ export function buildShell(m: Model, room: RoomDefinition) {
   m.box([0,-.113,0],[w,.14,d],'#5f6161','metal',.058)
   m.box([0,-.059,0],[w-.058,.089,d-.058],hub?'#998975':'#656b6d','stone',.03)
   const rand=seeded(hub?19:28)
-  const nx=hub?7:8, nz=hub?6:11
+  const nx=hub?7:Math.round(w/.7), nz=hub?6:Math.round(d/.53)
   const tw=(w-.16)/nx, td=(d-.15)/nz
   const shades=hub?['#a48f79','#ac9780','#a5927d','#ac9784','#a58f78']:
     ['#ae805e','#ad805a','#b28a67','#a27757','#b78d68']
@@ -85,7 +85,7 @@ export function buildShell(m: Model, room: RoomDefinition) {
     screenFrame(m,[right,screenY,backZ+.23],1.45,screenHeight)
     m.box([split?left:-.16,screenY+screenHeight/2+.17,backZ+.20],[split?1.59:3.45,.031,.042],trim,'light')
     m.box([signX,signY,backZ+.13],[signWidth,.235,.10],'#2f3d48','metal',.025)
-    for(const x of [-2.25,2.08]){
+    for(const x of [-w/2+.55,w/2-.72]){
       for(let i=0;i<4;i++) m.box([x+i*.045,wallH*.56,backZ+.12],[.016,wallH*.76,.02],'#465561','metal')
     }
   }

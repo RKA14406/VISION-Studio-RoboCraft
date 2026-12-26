@@ -1,5 +1,7 @@
 # VISION judge testing guide
 
+**Phase 5+6 release** · Start with the [recording runbook](docs/RECORDING_PHASE_6.md) and [current verification report](docs/RELEASE_PHASE_6.md). This version has 23 executable operations across 72 role templates. The live read uses the owner-approved public GitHub operation. Prior provider and test results below describe earlier builds.
+
 Start with Case 1. Use the same dedicated test account, company, browser profile, and SQLite ledger throughout. The synthetic workspace starts with Summit Cold Brew (250 mL, unsweetened). The Google fixture starts at **2.50 JOD per poster**, **5.00 JOD per reel**, and **12.00 JOD of budget**. Always calculate the expected answer from the values that the authorized range returns during the run. All prompts below are examples. The runtime determines the steps and tool arguments.
 
 | Role | Abilities to enable | Access |

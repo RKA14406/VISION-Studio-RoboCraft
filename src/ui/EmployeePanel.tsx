@@ -27,6 +27,7 @@ export function EmployeePanel(){
   const snapshot=useExecution(s=>s.snapshot)
   const status=useExecution(s=>s.status)
   const error=useExecution(s=>s.error)
+  const [selected,pick]=useState('')
   const [choice,setChoice]=useState('')
   useEffect(()=>{if(!showcase)void refreshExecution()},[showcase])
   if(showcase)return <section className="employee-panel"><h2>Employee execution</h2><p>Return to your company to configure employees. Showcase activity is simulated.</p></section>
@@ -35,7 +36,8 @@ export function EmployeePanel(){
     {status==='offline'&&<button type="button" className="secondary-action" onClick={()=>void refreshExecution()}>Retry connection</button>}
   </section>
   const department=layout.departments.find(item=>item.id===choice)??layout.departments[0]
-  const employee=snapshot.employees.find(item=>item.robotId===department?.robot.id)
+  const people=snapshot.employees.filter(item=>item.departmentId===department?.id)
+  const employee=people.find(item=>item.employeeId===selected)??(selected==='new'?undefined:people[0])
   const active=snapshot.tasks.find(item=>taskActive(item.status))
   return <section className="employee-panel" aria-label="Employee execution">
     <div className="operations-title"><span className="instrument-label">Local execution</span><h2>Employees</h2>
@@ -43,10 +45,15 @@ export function EmployeePanel(){
     </div>
     <GoogleSettings company={snapshot.companyId} connection={snapshot.google}/>
     {department?<><label className="field-label">Assigned department
-      <select value={department.id} onChange={event=>setChoice(event.target.value)}>
+      <select value={department.id} onChange={event=>{setChoice(event.target.value);pick('')}}>
         {layout.departments.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
       </select></label>
-      <EmployeeEditor key={department.robot.id} department={department} employee={employee} availability={snapshot.availability}
+      {!!people.length&&<label className="field-label">Employee
+        <select value={employee?.employeeId??'new'} onChange={event=>pick(event.target.value)}>
+          {people.map(p=><option key={p.employeeId} value={p.employeeId}>{p.name} · {p.employeeId.slice(0,8)}</option>)}
+          <option value="new">Hire another employee</option>
+        </select></label>}
+      <EmployeeEditor saved={pick} key={'editor:'+(employee?.employeeId??department.id)} department={department} employee={employee} availability={snapshot.availability}
         connection={snapshot.google}/>
       {employee&&<TaskForm key={employee.employeeId} employee={employee} availability={snapshot.availability} busy={!!active}/>}
     </>:<p>Build a department to assign an employee.</p>}
@@ -83,7 +90,7 @@ function GoogleSettings({company,connection}:{company?:string;connection?:Google
 function initial(department:Department,employee:Employee|undefined,availability:Availability):EmployeeInput {
   const runtimeAdapter=availability.model.runtimeAdapter??'openai-responses'
   const availableModel=availability.model.status==='available'?availability.model.id:null
-  return employee?{departmentId:department.id,robotId:department.robot.id,name:employee.name,role:employee.role,
+  return employee?{departmentId:department.id,robotId:employee.robotId,name:employee.name,role:employee.role,
     instructions:employee.instructions,runtimeAdapter,model:employee.runtimeAdapter===runtimeAdapter?employee.model:availableModel,
     grantedCapabilities:employee.grantedCapabilities,skillRefs:employee.skillRefs,knowledgeScope:employee.knowledgeScope,
     approvalPolicies:employee.approvalPolicies,executionBudget:employee.executionBudget,
@@ -94,7 +101,7 @@ function initial(department:Department,employee:Employee|undefined,availability:
     grantedCapabilities:[],skillRefs:[],knowledgeScope:[],approvalPolicies:[],executionBudget:{maxCostMicrousd:0},
   }
 }
-function EmployeeEditor({department,employee,availability,connection}:{department:Department;employee?:Employee;availability:Availability;connection?:GoogleConnection}){
+function EmployeeEditor({department,employee,availability,connection,saved}:{saved:(id:string)=>void;department:Department;employee?:Employee;availability:Availability;connection?:GoogleConnection}){
   const [draft,setDraft]=useState(()=>initial(department,employee,availability))
   const [message,setMessage]=useState('')
   const [busy,setBusy]=useState(false)
@@ -109,8 +116,12 @@ function EmployeeEditor({department,employee,availability,connection}:{departmen
   }
   async function save(event:FormEvent){
     event.preventDefault();setBusy(true);setMessage('')
-    try{await executionAPI.configure({...draft,connectedAccountRefs:connection&&!connection.revoked?
-      draft.connectedAccountRefs??[]:[]});setMessage('Employee saved.')}
+    try{
+      const {robotId,...input}={...draft,connectedAccountRefs:connection&&!connection.revoked?draft.connectedAccountRefs??[]:[]}
+      const result=employee?await executionAPI.configure({...input,robotId},employee.employeeId):await executionAPI.hire(input)
+      saved(result.employeeId)
+      setMessage('Employee saved.')
+    }
     catch(error){setMessage(messageOf(error))}
     finally{setBusy(false)}
   }

@@ -22,6 +22,6 @@ function employeeExecution():Plugin {
 
 export default defineConfig(({mode})=>({
   plugins:[react(),...(mode==='employee'?[employeeExecution()]:[])],
-  server:{fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.vision-local/**','**/*.sqlite*','**/*.db*']}},
+  server:{watch:{ignored:['**/.vision-local/**']},fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.vision-local/**','**/*.sqlite*','**/*.db*']}},
   test:{include:['tests/**/*.test.ts']},
 }))

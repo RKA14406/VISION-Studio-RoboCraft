@@ -20,12 +20,13 @@ export function wallFixtures(room:RoomDefinition) {
   const cutaway=room.center[2]>0
   const doorway=room.openings.some(opening=>opening.edge==='north')
   const split=doorway||cutaway
+  const side=room.size[0]/2-.95
   return {
     cutaway, split,
     wallHeight: room.template.kind==='lounge'?2.55:cutaway?1.28:2.44,
-    left:split?-1.85:-.87, right:split?1.85:.83,
+    left:split?-side:-.87, right:split?side:.83,
     screenY:cutaway?.60:1.53, screenHeight:cutaway?.56:.94,
-    signX:split?-1.85:-.10, signY:cutaway?1.08:2.32,
+    signX:split?-side:-.10, signY:cutaway?1.08:2.32,
     signWidth:split?1.74:2.45,
   }
 }

@@ -123,3 +123,41 @@ export function specializedFurniture(m:Model, room:RoomDefinition, template:Depa
   }
   for(const entry of template.plants)plant(m,entry.at,entry.size,entry.seed,'#b9afa2')
 }
+
+// Shared furnishings stay on the perimeter. Seats and equipment belong to
+// individual stations so an unstaffed office never acquires a phantom desk.
+export function workforceFurniture(m:Model,room:RoomDefinition) {
+  const [w,d]=room.size
+  const back=-d/2
+  const trim=room.accent
+  const style=room.template.kind
+  const oak=style==='finance'?'#775740':style==='strategy'?'#845f4e':'#967456'
+  const clear=(x:number,z:number,rx:number,rz:number)=>
+    !room.stations?.some(({seat,workstation})=>
+      Math.abs(x-seat[0])<rx+.54&&Math.abs(z-seat[2])<rz+.55||
+      Math.abs(x-workstation[0])<rx+.96&&Math.abs(z-workstation[2])<rz+.44)
+  const cutaway=room.center[2]>0
+  if(!cutaway&&clear(0,back+.60,1.50,.34)){
+    m.at([0,0,back+.60],0,()=>{
+      m.box([0,.32,0],[2.88,.59,.52],'#47535d','metal',.032)
+      m.box([0,.64,0],[2.94,.068,.57],oak,'wood',.014)
+      for(let i=0;i<4;i++){
+        m.box([-1.06+.71*i,.33,.28],[.678,.5,.046],i%2?'#52616a':'#5d6970','paint',.01)
+        m.box([-1.06+.71*i,.49,.31],[.22,.025,.025],'#c9b492','metal')
+      }
+      for(let i=0;i<6;i++)m.box([-.98+i*.082,.792,0],[.066,.28+i%3*.043,.24],[trim,'#e6cfa4','#36444d'][i%3],'fabric')
+      plant(m,[1,.674,0],.31,7)
+    })
+  }
+  for(const side of [-1,1]){
+    const x=side*(w/2-.66)
+    if(clear(x,back+.84,.33,.47)){
+      if(side===1&&!cutaway){
+        cabinet(m,x,back+.75,oak,3)
+        plant(m,[x,.96,back+.75],.37,11)
+      }else plant(m,[x,0,back+.84],.73,side+6)
+    }
+    if(!room.openings.some(p=>p.edge==='south')&&clear(x,d/2-.61,.4,.45))
+      plant(m,[x,0,d/2-.61],side===1?.54:.40,side+11,'#949e95')
+  }
+}

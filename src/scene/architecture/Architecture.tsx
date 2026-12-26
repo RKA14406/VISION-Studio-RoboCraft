@@ -5,7 +5,7 @@ import { buildShell } from './shell'
 import { engineeringFurniture, hubFurniture } from './furniture'
 import { LightDetails } from './LightDetails'
 import { Displays } from './Displays'
-import { specializedFurniture, strategyFurniture } from './departmentFurniture'
+import { specializedFurniture, strategyFurniture, workforceFurniture } from './departmentFurniture'
 import { wallFixtures } from './walls'
 
 interface ArchitectureProps {
@@ -19,11 +19,13 @@ export function Architecture({room,onSelect,children,readActivity}:ArchitectureP
   // Layout projection supplies fresh room/opening objects on any company edit.
   // Preserve the shell until its actual spatial or material inputs change.
   const openingsKey=room.openings.map(p=>[p.edge,p.offset,p.width].join('/')).sort().join('|')
-  const visualRoom=useMemo(()=>room,[room.template,room.accent,room.size[0],room.size[1],room.center[2]>0,openingsKey])
+  const seats=room.stations?.map(s=>s.seat.join('/')).join('|')
+  const visualRoom=useMemo(()=>room,[room.template,room.accent,room.size[0],room.size[1],room.center[2]>0,openingsKey,seats])
   const interior=useMemo(()=>{
     const model=new Model()
     buildShell(model,visualRoom)
     if(visualRoom.template.kind==='lounge') hubFurniture(model,visualRoom.template,visualRoom)
+    else if(visualRoom.stations) workforceFurniture(model,visualRoom)
     else if(visualRoom.template.kind==='strategy') strategyFurniture(model,visualRoom,visualRoom.template)
     else if(visualRoom.template.kind==='engineering') engineeringFurniture(model,visualRoom.template,wallFixtures(visualRoom).split)
     else specializedFurniture(model,visualRoom,visualRoom.template)

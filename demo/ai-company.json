@@ -1,0 +1,147 @@
+{
+  "company": {
+    "name": "Atlas Field Systems",
+    "industry": "Software deployment",
+    "description": "Synthetic provider qualification workspace for a small software rollout.",
+    "knowledge": "Pilot rollout costs in JOD. Planned versus actual by category: Training 120 and 145, Hosting 80 and 54, Support 150 and 197. Escalate total overrun above 30 JOD to the operations lead. Public pilot repository: RKA14406/VISION-Studio-RoboCraft."
+  },
+  "layout": {
+    "version": 2,
+    "companyName": "Atlas Field Systems",
+    "departments": [
+      {
+        "id": "atlas-3",
+        "slot": "north-east",
+        "templateId": "strategy",
+        "name": "Operations",
+        "accent": "#ba95ed",
+        "robot": {
+          "id": "atlas-robot-3",
+          "name": "Atlas",
+          "role": "Operations lead",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "atlas-2",
+        "slot": "north-west",
+        "templateId": "engineering",
+        "name": "Research",
+        "accent": "#7ab5fc",
+        "robot": {
+          "id": "atlas-robot-2",
+          "name": "Noura",
+          "role": "Business records specialist",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "atlas-0",
+        "slot": "west",
+        "templateId": "finance",
+        "name": "Finance",
+        "accent": "#f5b967",
+        "robot": {
+          "id": "atlas-robot-0",
+          "name": "Yusuf",
+          "role": "Cost controller",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "atlas-1",
+        "slot": "east",
+        "templateId": "marketing",
+        "name": "Analytics",
+        "accent": "#f488ae",
+        "robot": {
+          "id": "atlas-robot-1",
+          "name": "Mira",
+          "role": "Data visualization analyst",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "atlas-5",
+        "slot": "south-east",
+        "templateId": "support",
+        "name": "Customer care",
+        "accent": "#85d6a8",
+        "robot": {
+          "id": "atlas-robot-5",
+          "name": "Kareem",
+          "role": "Customer service planner",
+          "activity": "auto"
+        }
+      }
+    ]
+  },
+  "employees": [
+    {
+      "departmentId": "atlas-3",
+      "robotId": "atlas-robot-3",
+      "name": "Atlas",
+      "role": "Operations lead",
+      "instructions": "Plan from the owner objective, discover employees, and use their actual returned facts. Include calculations in the handoff. Keep files concise. For a requested GitHub read use only the exact owner-supplied public repository. Do not invent results.",
+      "grantedCapabilities": [
+        "company.discover-employees",
+        "company.delegate-task",
+        "documents.pdf",
+        "github.inspect-public"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 125000
+    },
+    {
+      "departmentId": "atlas-2",
+      "robotId": "atlas-robot-2",
+      "name": "Noura",
+      "role": "Business records specialist",
+      "instructions": "Retrieve authorized company facts with the knowledge tool. Return the exact figures and units for downstream validation.",
+      "grantedCapabilities": [
+        "knowledge-management.retrieve-knowledge"
+      ],
+      "acceptsDelegation": true,
+      "maxCostMicrousd": 40000
+    },
+    {
+      "departmentId": "atlas-0",
+      "robotId": "atlas-robot-0",
+      "name": "Yusuf",
+      "role": "Cost controller",
+      "instructions": "Use the granted financial tools with the supplied figures. State actual minus planned and explain the largest variance.",
+      "grantedCapabilities": [
+        "finance.variance",
+        "finance.margin"
+      ],
+      "acceptsDelegation": true,
+      "maxCostMicrousd": 40000
+    },
+    {
+      "departmentId": "atlas-1",
+      "robotId": "atlas-robot-1",
+      "name": "Mira",
+      "role": "Data visualization analyst",
+      "instructions": "Render a chart from the numeric data supplied by the lead. Use a header and two columns.",
+      "grantedCapabilities": [
+        "data.chart",
+        "data.analyze"
+      ],
+      "acceptsDelegation": true,
+      "maxCostMicrousd": 40000
+    },
+    {
+      "departmentId": "atlas-5",
+      "robotId": "atlas-robot-5",
+      "name": "Kareem",
+      "role": "Customer service planner",
+      "instructions": "Classify supplied customer messages or schedule actions with the granted tools. Return what requires escalation.",
+      "grantedCapabilities": [
+        "customer.triage",
+        "operations.schedule"
+      ],
+      "acceptsDelegation": true,
+      "maxCostMicrousd": 40000
+    }
+  ]
+}

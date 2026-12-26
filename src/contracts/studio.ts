@@ -72,7 +72,14 @@ export interface ActivityFrame {
   exchange?: number
   speed?: number
 }
+export type WorkforceMember = {employeeId:string;robotId:string;departmentId:string;name:string}
+export interface Workstation extends WorkforceMember {
+  seat: Point3
+  workstation: Point3
+}
 export interface RoomDefinition {
+  /** Defined only on employee-backed departments. Coordinates are room-local. */
+  stations?: Workstation[]
   id: RoomId
   name: string
   center: Point3

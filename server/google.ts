@@ -145,7 +145,7 @@ export class GoogleWorkspace {
   }
 
   private isPrivate(value:RecordValue) {
-    return !value.trashed&&!value.driveId&&Array.isArray(value.permissions)&&value.permissions.length>0&&
+    return !value.trashed&&!value.driveId&&Array.isArray(value.permissions)&&value.permissions.length===1&&
       value.permissions.every(item=>item?.type==='user')
   }
 

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import type { IncomingMessage,ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
@@ -7,6 +8,8 @@ import { readModelSettings } from './model.ts'
 import { identifier,object,RequestError } from './validation.ts'
 import type { ModelAdapter,ModelSettings } from './model.ts'
 import type { Availability } from '../src/contracts/execution.ts'
+import {ClientProjects} from './projects.ts'
+import {projectEnabled,projectModel} from './projectModel.ts'
 import { googleSettings,GoogleWorkspace } from './google.ts'
 
 const prefix='/api/employee/'
@@ -41,6 +44,7 @@ export function executionHTTP(options?:{database?:string;availability?:Availabil
   const google=googleSettings(process.env)
   const service=new ExecutionService(store,options?.availability??{...availability,media:mediaReady()},
     options?.settings===undefined?settings:options.settings,options?.adapter,google?new GoogleWorkspace(google,store):undefined)
+  const projects=projectEnabled()?new ClientProjects(store):null
   function handle(req:IncomingMessage,res:ServerResponse,next:()=>void) {
     const raw=req.url??''
     if(!raw.startsWith(prefix))return next()
@@ -75,15 +79,39 @@ export function executionHTTP(options?:{database?:string;availability?:Availabil
     const company=selection==null?owner:identifier(selection)
     if(!store.permitsCompany(owner,company))throw new RequestError('Company is not available in this workspace.',404)
     if(req.method==='GET'&&path==='snapshot')return send(res,200,{...service.snapshot(company),
-      homeCompanyId:owner,companies:store.companies(owner).map(({id,name})=>({id,name}))})
+      ...(projects?{projectsEnabled:true,projectModel}:{}),homeCompanyId:owner,companies:store.companies(owner).map(({id,name})=>({id,name}))})
+    if(projects&&req.method==='GET'&&path==='project-photo'){
+      res.setHeader('Content-Type','image/png')
+      return res.end(readFileSync('demo/tin.png'))
+    }
+    if(projects&&req.method==='POST'){
+      if(path==='projects')return send(res,202,{taskId:projects.start(company,await body(req)).taskId})
+      const ref=/^projects\/([a-f0-9-]+)\/decision$/.exec(path)
+      if(ref){projects.decide(company,ref[1],await body(req));return send(res,202,{accepted:true})}
+    }
     if(req.method==='POST'&&path==='companies')return send(res,201,service.createCompany(owner,await body(req)))
     if(req.method==='POST'&&path==='company-profile')return send(res,200,service.updateCompany(company,await body(req)))
-    if(req.method==='POST'&&path==='configure')return send(res,200,service.saveEmployee(company,await body(req)))
+    if(req.method==='POST'&&path==='configure')return send(res,200,service.createEmployee(company,await body(req)))
+    if(req.method==='POST'&&path==='hire')return send(res,201,service.hireEmployee(company,await body(req)))
+    const staff=/^employees\/([a-f0-9-]+)\/(edit|remove|transfer)$/.exec(path)
+    if(req.method==='POST'&&staff){
+      const id=identifier(staff[1])
+      if(staff[2]==='edit')return send(res,200,service.updateEmployee(company,id,await body(req)))
+      if(staff[2]==='transfer'){
+        const {departmentId}=object(await body(req),['departmentId'])
+        return send(res,200,service.transferEmployee(company,id,identifier(departmentId)))
+      }
+      object(await body(req),[])
+      service.removeEmployee(company,id)
+      return send(res,200,{removed:true})
+    }
     if(req.method==='POST'&&path==='connections/google/revoke') {
       const {id}=object(await body(req),['id'])
       service.revokeGoogle(company,identifier(id))
       return send(res,200,{revoked:true})
     }
+    if(req.method==='POST'&&path==='plan')return send(res,200,service.preview(company,await body(req)))
+    if(req.method==='POST'&&path==='missions')return send(res,202,service.runMission(company,await body(req)))
     if(req.method==='POST'&&path==='tasks')return send(res,202,service.enqueue(company,await body(req)))
     const job=/^tasks\/([a-f0-9-]+)\/(cancel|approval|clarify)$/.exec(path)
     if(req.method==='POST'&&job) {

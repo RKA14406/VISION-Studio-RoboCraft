@@ -1,0 +1,61 @@
+.setup-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.setup-grid>*{min-width:0}
+.setup-grid>.wf-form-footer,.setup-grid>.wf-error{grid-column:1/-1}
+.setup-grid .wf-form-footer,.setup-edit .wf-form-footer{display:flex;justify-content:space-between;padding:12px 0}
+.setup-team .wf-card-heading,.setup-role .wf-card-heading{flex-wrap:wrap;gap:8px}
+.setup-team .wf-card-heading span,.setup-role summary,.setup-review small{color:var(--wf-muted);font-size:13px}
+.setup-role-list{display:grid;gap:10px;max-height:40vh;overflow:auto}
+.setup-role{padding:12px;border:1px solid #39424a;border-radius:10px;background:#14191f}
+.setup-role summary{cursor:pointer;margin-block-start:5px}
+.setup-role button{background:none;color:var(--wf-muted);border:0;cursor:pointer}
+.setup-role fieldset{min-width:0;border:none;padding:0}
+.setup-review-row{display:grid;grid-template-columns:1fr 2fr auto;padding:14px 0;border-top:1px solid #39424a;gap:12px}
+.setup-review small{display:block}
+.setup-return,.setup-review a{color:var(--wf-lime);display:inline-block;margin-bottom:8px}
+.wf-onboarding-body:has(.setup-grid){max-width:1160px}
+.os-composer:has(.os-plan),.os-composer:has(.os-arguments){max-height:54vh;overflow:auto}
+.os-plan{padding:5px;display:grid;gap:9px}
+.os-plan summary{cursor:pointer;color:var(--wf-muted);font-size:13px}
+.os-plan textarea{width:100%;margin-block:7px;background:#10151a;padding:9px;color:inherit;border:1px solid #45555c;border-radius:8px}
+.os-steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.os-steps li{display:flex;align-items:center;gap:8px;border-inline-start:2px solid #43515a;padding:6px 10px;background:#11171b;border-radius:5px;overflow-wrap:anywhere}
+.os-steps li>span{flex:1;min-width:0}
+.os-steps li[data-done=true]{border-color:var(--wf-lime)}
+.os-steps small{display:block;color:var(--wf-muted)}
+.os-steps small[dir=auto]{white-space:pre-wrap}
+.os-file iframe{width:100%;height:62vh;border:0}
+.os-plan-label{color:var(--wf-lime);font-weight:600}
+.os-input button.os-submit{width:auto;padding-inline:13px}
+[dir=rtl] .os-input button.os-submit{transform:none}
+.os-arguments pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:860px){.setup-grid,.setup-review-row{grid-template-columns:1fr}.setup-role-list{max-height:none}}
+
+.mission-metrics{display:flex;flex-wrap:wrap;gap:10px;color:var(--wf-muted);margin-top:12px;font-size:13px}
+.mission-metrics span+span{border-inline-start:1px solid #414c55;padding-inline-start:10px}
+.wf-task-detail progress{width:100%;height:6px;accent-color:var(--wf-lime)}
+.wf-timeline.mission-log{max-height:52vh;overflow:auto;padding-inline-end:8px}
+.os-steps li .wf-status{margin-inline-start:6px}
+.os-steps.plan-review{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+.plan-review li{position:relative;flex-wrap:wrap;align-items:start;padding:10px;font-size:14px}
+.plan-review li>b{color:var(--wf-lime)}
+.plan-review li>small{flex-basis:100%;color:#f9c57c}
+.os-plan .os-line{flex-wrap:wrap;gap:6px}
+.os-steps li small{line-height:1.55}
+.os-composer:has(.os-plan-label) .os-input textarea{height:56px}
+.os-center .os-composer:has(.os-plan-label) .os-plan{gap:10px}
+.wf-task-detail .os-steps{margin-top:12px}
+.wf-task-detail .os-steps li{padding-block:10px}
+@media(max-width:680px){.os-steps.plan-review{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(prefers-reduced-motion:no-preference){
+  .os-viewport>.os-network,.os-viewport>#studio-view{animation:surface-appear .16s ease-out}
+  @keyframes surface-appear{from{opacity:.5}to{opacity:1}}
+}
+.os-panel .wf-task-detail .wf-approval{order:-1}
+.os-panel .wf-task-detail .wf-approval-title>span:first-child{display:none}
+.os-panel .wf-task-detail .wf-approval-title>div{flex:1 1 175px}
+.os-panel .wf-task-detail .wf-approval .wf-facts>div{padding-block:6px}
+.os-panel:has(.wf-approval) .wf-page-title{display:none}
+.os-panel .wf-task-detail .wf-approval{padding:12px}
+.os-panel .wf-task-detail .wf-approval p{font-size:14px}
+.os-panel:has(.wf-approval) .wf-task-detail>.wf-stack:first-child{display:flex;flex-direction:column}

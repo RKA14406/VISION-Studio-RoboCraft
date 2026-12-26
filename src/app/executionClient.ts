@@ -1,7 +1,8 @@
+import type {PlanInput,MissionPlan} from '../contracts/execution'
 import { create } from 'zustand'
 import { useEffect } from 'react'
 import { taskActive,executionActivity } from '../contracts/execution'
-import type { CompanyInput,CompanyProfile,EmployeeInput,ExecutionSnapshot,Task,TaskInput } from '../contracts/execution'
+import type { CompanyInput,CompanyProfile,Employee,EmployeeInput,ExecutionSnapshot,Task,TaskInput } from '../contracts/execution'
 import type { AgentActivity } from '../contracts/simulation'
 
 const prefix='/api/employee/'
@@ -53,9 +54,16 @@ async function mutate<T=void>(path:string,body:unknown){
   return result
 }
 export const executionAPI={
+  startProject:(goal:string,requestId:string)=>mutate<{taskId:string}>('projects',{goal,requestId}),
+  reviewProject:(id:string,reference:string,action:string)=>mutate('projects/'+id+'/decision',{reference,action}),
   createCompany:(input:CompanyInput)=>mutate<CompanyProfile>('companies',input),
   updateCompany:(input:CompanyInput)=>mutate<CompanyProfile>('company-profile',input),
-  configure:(value:EmployeeInput)=>mutate('configure',value),
+  configure:(value:EmployeeInput,id?:string)=>mutate<Employee>(id?'employees/'+id+'/edit':'configure',value),
+  hire:(value:Omit<EmployeeInput,'robotId'>)=>mutate<Employee>('hire',value),
+  transfer:(id:string,departmentId:string)=>mutate<Employee>('employees/'+id+'/transfer',{departmentId}),
+  removeEmployee:(id:string)=>mutate('employees/'+id+'/remove',{}),
+  preview:(input:PlanInput)=>request<MissionPlan>('plan',input),
+  runMission:(input:PlanInput,digest:string,requestId:string)=>mutate<Task>('missions',{input,digest,requestId}),
   submit:(value:TaskInput)=>mutate<{taskId:string}>('tasks',value),
   clarify:(id:string,answer:string)=>mutate('tasks/'+id+'/clarify',{answer}),
   cancel:(id:string)=>mutate('tasks/'+id+'/cancel',{}),

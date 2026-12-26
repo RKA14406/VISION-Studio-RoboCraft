@@ -1,0 +1,13 @@
+.os-network .network-field{position:absolute;inset-inline:0;display:grid;place-items:center}
+.os-network .network-worker{width:228px;position:absolute}
+.os-network .network-mission{position:absolute;inset-inline:14px;top:60px;display:flex;align-items:center;gap:10px;justify-content:center}
+.os-network .network-mission select{max-width:56%;text-overflow:ellipsis}
+.os-network .os-network-foot select{max-width:25%}
+.os-network .os-legend{pointer-events:auto;max-height:54px;overflow:auto;gap:6px}
+.os-network .network-handoff{background:#202b34;border:1px solid #445360;color:#b9d8ff;border-radius:6px;font:inherit;padding:3px 7px;cursor:pointer}
+.os-network .network-handoff[data-returned=true],.os-network button[aria-pressed=true].wf-link{color:var(--wf-lime)}
+.os-network .os-graph>svg{overflow:visible}
+.os-network[data-compact=true] .os-network-foot{flex-wrap:wrap;justify-content:center}
+.os-network[data-compact=true] .os-network-foot select{max-width:50%}
+.os-network[data-compact=true] .os-legend{bottom:99px;max-height:30px}
+@media(prefers-reduced-motion:no-preference){.network-worker button{transition:box-shadow .2s,background-color .2s}.os-network path[data-working=true]{stroke-dasharray:7 5;animation:network-flow 1.4s linear infinite}@keyframes network-flow{to{stroke-dashoffset:-24}}}

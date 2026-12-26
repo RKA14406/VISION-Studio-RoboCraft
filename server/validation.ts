@@ -1,4 +1,4 @@
-import { capabilityCatalog, knowledgeCatalog, outputKinds, runtimeNames, skillCatalog } from '../src/contracts/execution.ts'
+import { permittedInMode,capabilityCatalog, knowledgeCatalog, outputKinds, runtimeNames, skillCatalog } from '../src/contracts/execution.ts'
 import type { CapabilityId, CompanyInput, EmployeeInput, RuntimeAdapter, TaskInput, ToolArgs } from '../src/contracts/execution.ts'
 
 export class RequestError extends Error {
@@ -42,7 +42,7 @@ export function operation(value:unknown):CapabilityId {
 }
 export function employeeInput(value:unknown,model:string|null,maxCost:number,selectedRuntime:RuntimeAdapter='openai-responses'):EmployeeInput {
   const required=['departmentId','robotId','name','role','instructions','runtimeAdapter','model','grantedCapabilities','skillRefs','knowledgeScope','approvalPolicies','executionBudget']
-  const optional=['acceptsDelegation','connectedAccountRefs']
+  const optional=['acceptsDelegation','connectedAccountRefs','operatingMode']
   const data=object(value,[...required,...optional.filter(key=>value&&Object.hasOwn(value,key))])
   if(data.acceptsDelegation!==undefined&&typeof data.acceptsDelegation!=='boolean')throw new RequestError('Invalid delegation setting.')
   const refs=data.connectedAccountRefs
@@ -52,12 +52,19 @@ export function employeeInput(value:unknown,model:string|null,maxCost:number,sel
     (data.model!==null&&(data.model!==model||runtime!==selectedRuntime)))throw new RequestError('Select a configured runtime and model.')
   const allowed=Object.keys(capabilityCatalog) as CapabilityId[]
   const grantedCapabilities=list(data.grantedCapabilities,allowed)
+  const mode=data.operatingMode
+  if(mode!==undefined&&mode!=='human-led'&&mode!=='assisted'&&mode!=='bounded')throw new RequestError('Unknown operating mode.')
+  if(grantedCapabilities.some(id=>!permittedInMode(mode,id)))throw new RequestError('Remove abilities outside this operating mode.')
+  if(mode==='bounded'&&(data.model||Array.isArray(refs)&&refs.length||object(data.executionBudget,['maxCostMicrousd']).maxCostMicrousd!==0))
+    throw new RequestError('Bounded local work requires zero spending and no connected providers.')
+  const approvalPolicies=list(data.approvalPolicies,grantedCapabilities)
   return {
+    ...(mode?{operatingMode:mode}:{}),
     departmentId:identifier(data.departmentId),robotId:identifier(data.robotId),name:text(data.name,64),
     role:text(data.role,80),instructions:text(data.instructions,1600),runtimeAdapter:runtime,model:data.model as string|null,
     grantedCapabilities,skillRefs:list(data.skillRefs,skillCatalog.map(item=>item.id)),
     knowledgeScope:list(data.knowledgeScope,knowledgeCatalog.map(item=>item.id)),
-    approvalPolicies:list(data.approvalPolicies,grantedCapabilities),
+    approvalPolicies:mode==='human-led'?[...grantedCapabilities]:approvalPolicies,
     acceptsDelegation:data.acceptsDelegation===true,connectedAccountRefs:Array.isArray(refs)?refs.map(identifier):[],
     executionBudget:{maxCostMicrousd:integer(object(data.executionBudget,['maxCostMicrousd']).maxCostMicrousd,0,maxCost)},
   }
@@ -67,7 +74,17 @@ function mediaText(value:unknown) {
   if(/[{}\\\p{Cc}\p{Cf}]/u.test(content))throw new RequestError('Media text contains unsupported controls.')
   return content
 }
+import {isBusiness} from '../src/contracts/business.ts'
 export function toolArgs(id:CapabilityId,value:unknown):ToolArgs {
+  if(isBusiness(id)){
+    const data=object(value,['title','source'])
+    const source=text(data.source,6000)
+    const title=text(data.title,100)
+    if(/[\p{Cc}]/u.test(title)||/[\p{Cc}]/u.test(source.replace(/[\t\n\r]/g,'')))throw new RequestError('Unsupported control character.')
+    if(id==='github.inspect-public'&&!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9_.-]{1,100}$/.test(source.replace(/\/\.{1,2}$/,'')))
+      throw new RequestError('Enter a public GitHub owner/repository.')
+    return {title,source}
+  }
   switch(id) {
     case 'company.discover-employees':
     case 'google-sheets.read-range': {

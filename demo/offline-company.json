@@ -1,0 +1,166 @@
+{
+  "company": {
+    "name": "Juniper Works · Offline",
+    "industry": "Packaging",
+    "description": "A synthetic studio that designs refillable stationery kits for small shops.",
+    "knowledge": "The Sora kit includes a recycled notebook and two refillable pens. Packing costs 1.875 JOD per kit with a 4.250 JOD setup fee. Starter trial budget is 50 JOD."
+  },
+  "layout": {
+    "version": 2,
+    "companyName": "Juniper Works · Offline",
+    "departments": [
+      {
+        "id": "juniper-finance",
+        "slot": "west",
+        "templateId": "finance",
+        "name": "Finance",
+        "accent": "#f5b967",
+        "robot": {
+          "id": "juniper-finance-robot",
+          "name": "Vale",
+          "role": "Pricing Analyst",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "juniper-design",
+        "slot": "east",
+        "templateId": "marketing",
+        "name": "Design",
+        "accent": "#f488ae",
+        "robot": {
+          "id": "juniper-design-robot",
+          "name": "Pixel",
+          "role": "Graphic Designer",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "juniper-research",
+        "slot": "north-west",
+        "templateId": "engineering",
+        "name": "Research",
+        "accent": "#7ab5fc",
+        "robot": {
+          "id": "juniper-research-robot",
+          "name": "Scout",
+          "role": "Research Assistant",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "juniper-operations",
+        "slot": "north-east",
+        "templateId": "strategy",
+        "name": "Operations",
+        "accent": "#ba95ed",
+        "robot": {
+          "id": "juniper-operations-robot",
+          "name": "Orbit",
+          "role": "Project Manager",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "juniper-production",
+        "slot": "south-west",
+        "templateId": "custom",
+        "name": "Production",
+        "accent": "#88c9c8",
+        "robot": {
+          "id": "juniper-production-robot",
+          "name": "Reed",
+          "role": "Video Composer",
+          "activity": "auto"
+        }
+      },
+      {
+        "id": "juniper-support",
+        "slot": "south-east",
+        "templateId": "support",
+        "name": "Support",
+        "accent": "#85d6a8",
+        "robot": {
+          "id": "juniper-support-robot",
+          "name": "Page",
+          "role": "FAQ Manager",
+          "activity": "auto"
+        }
+      }
+    ]
+  },
+  "employees": [
+    {
+      "departmentId": "juniper-finance",
+      "robotId": "juniper-finance-robot",
+      "name": "Vale",
+      "role": "Pricing Analyst",
+      "instructions": "Verify quantity-based costs and explain pricing assumptions.",
+      "grantedCapabilities": [
+        "data-bi.calculate-metric"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    },
+    {
+      "departmentId": "juniper-design",
+      "robotId": "juniper-design-robot",
+      "name": "Pixel",
+      "role": "Graphic Designer",
+      "instructions": "Generate supported branded poster files from approved company inputs.",
+      "grantedCapabilities": [
+        "media-production.render-design"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    },
+    {
+      "departmentId": "juniper-research",
+      "robotId": "juniper-research-robot",
+      "name": "Scout",
+      "role": "Research Assistant",
+      "instructions": "Retrieve scoped company knowledge, organize findings and list evidence gaps.",
+      "grantedCapabilities": [
+        "knowledge-management.retrieve-knowledge"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    },
+    {
+      "departmentId": "juniper-operations",
+      "robotId": "juniper-operations-robot",
+      "name": "Orbit",
+      "role": "Project Manager",
+      "instructions": "Coordinate milestones, dependencies and supported delegated work.",
+      "grantedCapabilities": [
+        "documents-productivity.draft-document"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    },
+    {
+      "departmentId": "juniper-production",
+      "robotId": "juniper-production-robot",
+      "name": "Reed",
+      "role": "Video Composer",
+      "instructions": "Compose supported short video artifacts from available material.",
+      "grantedCapabilities": [
+        "media-production.compose-reel"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    },
+    {
+      "departmentId": "juniper-support",
+      "robotId": "juniper-support-robot",
+      "name": "Page",
+      "role": "FAQ Manager",
+      "instructions": "Draft accurate FAQs from company knowledge and flag missing facts.",
+      "grantedCapabilities": [
+        "knowledge-management.retrieve-knowledge"
+      ],
+      "acceptsDelegation": false,
+      "maxCostMicrousd": 0
+    }
+  ]
+}
